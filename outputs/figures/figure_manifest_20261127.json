@@ -1,0 +1,21 @@
+{
+  "run": "20261127",
+  "source": "composite_crops_20261125.npz",
+  "period": "late_dry_season: 2023-11-01 to 2024-02-29",
+  "windows": {
+    "afi_complex": {
+      "pixel_size_m": 10.0
+    },
+    "okwangwo": {
+      "pixel_size_m": 10.0
+    },
+    "matrix_east": {
+      "pixel_size_m": 10.0
+    }
+  },
+  "crs": "EPSG:32632 (WGS 84 / UTM zone 32N)",
+  "figures": [
+    "fig2_example_reflectance_composite_20261127.png",
+    "fig4_valid_observation_coverage_20261127.png"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "retrieval_date": "2026-11-25",
+  "primary_envelope": "concave",
+  "reason": "Convex hull adds 376.5 km2 (29%) over the concave hull, judged excessive for this elongated west-east chain of localities.",
+  "envelope_stats": {
+    "union_area_km2": 1106.7,
+    "convex_area_km2": 1678.5,
+    "concave_area_km2": 1302.0,
+    "convex_over_concave": 1.289,
+    "convex_extra_km2": 376.5,
+    "convex_valid": true,
+    "concave_valid": true,
+    "convex_parts": 1,
+    "concave_parts": 1,
+    "concave_holes_filled": 2,
+    "concave_hull_covers_union_before_safety": false,
+    "method": "convex_hull(union of 4 WDPCA polygons).intersection(Nigeria ADM0)",
+    "method_alt": "shapely.concave_hull(union, ratio=0.10, allow_holes=False); safety-union with input if it does not cover; enclosed gaps filled; intersection with Nigeria ADM0"
+  },
+  "crnp_split_km2": {
+    "north_okwangwo": 606.9,
+    "south_oban": 2687.5
+  },
+  "audit": [
+    {
+      "site_id": 20299,
+      "name": "Cross River",
+      "designation": "National Park",
+      "iucn_category": "II",
+      "status_year": 1991,
+      "gov_type": "Federal or national ministry or agency",
+      "own_type": "State",
+      "mang_auth": "Not Reported",
+      "wdpca_rep_area_km2": 8000,
+      "wdpca_gis_area_km2": 3296.87143508,
+      "geom_type": "MultiPolygon",
+      "valid": true,
+      "empty": false,
+      "n_parts": 2,
+      "calculated_area_km2": 3294.375,
+      "bbox_wgs84": [
+        8.31014,
+        5.09592,
+        9.35425,
+        6.46688
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "site_id": 36919,
+      "name": "Afi River",
+      "designation": "Forest Reserve",
+      "iucn_category": "Not Reported",
+      "status_year": 0,
+      "gov_type": "Sub-national ministry or agency",
+      "own_type": "Not Reported",
+      "mang_auth": "Not Reported",
+      "wdpca_rep_area_km2": 0,
+      "wdpca_gis_area_km2": 310.17734113,
+      "geom_type": "Polygon",
+      "valid": true,
+      "empty": false,
+      "n_parts": 1,
+      "calculated_area_km2": 309.931,
+      "bbox_wgs84": [
+        8.84809,
+        6.12454,
+        9.08201,
+        6.41629
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "site_id": 354002,
+      "name": "Mbe Mountains",
+      "designation": "Community Forest",
+      "iucn_category": "Not Reported",
+      "status_year": 0,
+      "gov_type": "Local communities",
+      "own_type": "Communal",
+      "mang_auth": "Not Reported",
+      "wdpca_rep_area_km2": 0,
+      "wdpca_gis_area_km2": 86.04869461999999,
+      "geom_type": "Polygon",
+      "valid": true,
+      "empty": false,
+      "n_parts": 1,
+      "calculated_area_km2": 85.981,
+      "bbox_wgs84": [
+        9.03428,
+        6.18549,
+        9.11732,
+        6.36579
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "site_id": 354003,
+      "name": "Afi Mountain",
+      "designation": "Wildlife Sanctuary",
+      "iucn_category": "Not Reported",
+      "status_year": 0,
+      "gov_type": "Sub-national ministry or agency",
+      "own_type": "State",
+      "mang_auth": "Not Reported",
+      "wdpca_rep_area_km2": 0,
+      "wdpca_gis_area_km2": 103.95571983999999,
+      "geom_type": "Polygon",
+      "valid": true,
+      "empty": false,
+      "n_parts": 1,
+      "calculated_area_km2": 103.872,
+      "bbox_wgs84": [
+        8.91241,
+        6.26008,
+        9.0265,
+        6.40169
+      ],
+      "crs": "EPSG:4326"
+    }
+  ],
+  "pairs": [
+    {
+      "a": 20299,
+      "b": 36919,
+      "intersection_area_m2": 0.0,
+      "distance_m": 5548.084,
+      "intersects": false
+    },
+    {
+      "a": 20299,
+      "b": 354002,
+      "intersection_area_m2": 0.0,
+      "distance_m": 0.0,
+      "intersects": true
+    },
+    {
+      "a": 20299,
+      "b": 354003,
+      "intersection_area_m2": 0.0,
+      "distance_m": 12924.714,
+      "intersects": false
+    },
+    {
+      "a": 36919,
+      "b": 354002,
+      "intersection_area_m2": 38.94,
+      "distance_m": 0.0,
+      "intersects": true
+    },
+    {
+      "a": 36919,
+      "b": 354003,
+      "intersection_area_m2": 0.0,
+      "distance_m": 0.0,
+      "intersects": true
+    },
+    {
+      "a": 354002,
+      "b": 354003,
+      "intersection_area_m2": 0.0,
+      "distance_m": 5602.067,
+      "intersects": false
+    }
+  ]
+}

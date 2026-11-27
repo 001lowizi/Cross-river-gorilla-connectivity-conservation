@@ -1,0 +1,97 @@
+# Cross River gorilla habitat connectivity project configuration
+# Centralize reproducible parameters here. Do not hard-code study parameters in notebooks/scripts.
+# All values are initial placeholders to be confirmed during the research-design/feasibility phase.
+
+project:
+  name: cross-river-gorilla-forest-connectivity
+  title: "Forest-Cover Dynamics and Structural Habitat Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)"
+  brief: "docs/research guide.md"
+
+study_area:
+  name: "Nigerian Cross River gorilla landscape"
+  # Core localities (authoritative boundaries to be sourced and documented; do not invent)
+  core_localities:
+    - "Afi Mountain Wildlife Sanctuary"
+    - "Mbe Mountains Community Wildlife Sanctuary"
+    - "Okwangwo Division of Cross River National Park"
+  intervening_landscape_notes: "Include intervening forest landscape (e.g. Afi River Forest Reserve, Afi–Mbe and Mbe–Okwangwo connections). Distinguish analytical boundary from officially designated corridors."
+  # bbox_wgs84: [lon_min, lat_min, lon_max, lat_max]  # set only after boundary audit
+  # boundary_sources: []  # document in docs/study_area_and_boundary_report.md
+
+study_period:
+  start_year: 2020
+  end_year: 2024
+  inclusive: true
+
+crs:
+  geographic: "EPSG:4326"
+  analysis: "EPSG:32632"  # WGS 84 / UTM zone 32N, adopted in the boundary audit
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  external: data/external
+  outputs: outputs
+  docs: docs
+
+data:
+  primary_satellite: "Sentinel-2 Level-2A (feasibility to be confirmed)"
+  supporting_datasets: []  # populate via docs/data_inventory.csv
+
+methods:
+  # Placeholders; finalize only after literature review, feasibility assessment, and approval
+  classification: null
+  change_detection: null
+  fragmentation_metrics: []
+  connectivity_approach: null
+
+environment:
+  reuse_root_venv: true
+  root_requirements: "requirements.txt"
+  python: "3.10.11"
+
+random_seed: 42
+
+# Reconstructed from D12, the pilot script, and the retained crop records.
+# These are bounded QC settings, not a preregistered classification window.
+stage3_readiness:
+  stac_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  sign_url: https://planetarycomputer.microsoft.com/api/sas/v1/sign
+  collection: sentinel-2-l2a
+  catalogue_path: data/interim/s2_l2a_catalogue_2020_2024.csv
+  cache_path: data/interim/stage3_reflectance
+  tiles: [T32NMM, T32NNM]
+  grid_resolution_m: 10
+  bands:
+    reflectance_10m: [B02, B03, B04, B08]
+    reflectance_20m: [B11, B12]
+  masking:
+    scl_reject_primary: [0, 1, 3, 8, 9, 10]
+    strict_keep: [4, 5, 6, 11]
+    cloud_shadow_buffer_m: 60
+  date_sampling:
+    max_dates_per_month: 4
+  periods:
+    early_dry_season: {start: "2020-11-01", end: "2021-02-28"}
+    late_dry_season: {start: "2023-11-01", end: "2024-02-29"}
+    endpoint_2020: {start: "2020-01-01", end: "2020-02-29"}
+    endpoint_2024: {start: "2024-01-01", end: "2024-02-29"}
+  seasonal_windows:
+    nov_feb: [11, 12, 1, 2]
+    dec_feb: [12, 1, 2]
+  aois:
+    afi_complex: {point_id: afi_mountain, size_m: 5120}
+    afi_river: {point_id: afi_river, size_m: 5120}
+    mbe: {point_id: mbe, size_m: 5120}
+    okwangwo: {point_id: okwangwo, size_m: 5120}
+    matrix_east: {point_id: matrix_east, size_m: 5120}
+    matrix_west: {point_id: matrix_west, size_m: 5120}
+    tile_seam: {point_id: seam_computed, size_m: 5120}
+  footprint_completion:
+    aoi_extra_tiles:
+      afi_complex: [T32NMN]
+    purpose: same-date northern Afi footprint completion
+    failure_scope: afi_complex_northern_supplement
+  composite:
+    qc_min_observations: 3

@@ -1,0 +1,44 @@
+# Shared dependency baseline for the workspace root venv (.venv).
+# Recreates the "root venv + root requirements.txt" baseline referenced by
+# habitat conservation/cross-river-gorilla-forest-connectivity/docs/
+# initial_research_feasibility_report.md and research_decision_log.md (D9).
+#
+# Install:   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Verify:    .\.venv\Scripts\python.exe -m pip check
+#
+# Derived from the imports actually present in this workspace (src/*.py,
+# notebooks/*.py, notebooks/*.ipynb, tests/*.py) plus the packages the
+# project documentation states the readiness stage depends on.
+
+# --- core numerics / tabular ---
+numpy
+pandas
+
+# --- geospatial stack (raster + vector) ---
+geopandas
+rasterio
+shapely
+pyproj
+pyflwdir
+xarray
+netCDF4          # xarray backend for the NetCDF (.nc) data in data/raw
+rioxarray         # listed as part of the original environment in the feasibility report
+fiona             # geopandas vector I/O fallback
+
+# --- plotting / animation ---
+matplotlib
+Pillow            # matplotlib PillowWriter used by src/make_3d_gif.py
+
+# --- scientific extras ---
+scipy             # src/terrain_qc.py (scipy.ndimage)
+scikit-learn      # required by the classification/validation strategy recommended for the next stage
+
+# --- HTTP / configuration ---
+requests
+python-dotenv     # src/config.py (.env)
+PyYAML            # src/config.py, compositing pilot config
+hda               # src/hda_access.py: WEkEO HDA client
+
+# --- notebook + test execution ---
+ipykernel         # Jupyter kernel for VS Code / notebooks
+pytest

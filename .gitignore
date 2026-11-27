@@ -1,0 +1,66 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+/.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Data (keep structure, not bulky contents)
+data/raw/**
+data/interim/**
+data/processed/**
+!data/**/.gitkeep
+
+# WDPCA-derived boundary geometry: NOT redistributed (WDPCA no-redistribution
+# licence; see docs/boundary_source_register.csv). Scripts re-download these at
+# runtime. Nigeria ADM0 (geoBoundaries, CC BY 4.0) and the audit stats JSON are
+# published. Add the WDPCA files back only if redistribution is cleared.
+data/external/boundaries/wdpca_working_boundaries_*.geojson
+data/external/boundaries/working_set_four_localities_*.geojson
+data/external/boundaries/analytical_envelope_concave_*.geojson
+data/external/boundaries/analytical_envelope_convex_ALT_*.geojson
+data/external/boundaries/pilot_sample_points_*.geojson
+
+# Large geospatial/raster/vector artifacts (anywhere)
+*.tif
+*.tiff
+*.img
+*.vrt
+*.nc
+*.h5
+*.hdf
+*.zip
+*.7z
+*.tar
+*.gz
+*.SAFE
+*.jp2
+*.npz
+
+# Generated outputs: publish maps and pilot results; ignore the rest
+outputs/*
+!outputs/*/
+
+# Manuscript build artifacts (if added later)
+manuscript/**/*.pdf
+manuscript/**/*.docx
