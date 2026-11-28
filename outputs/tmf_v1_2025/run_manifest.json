@@ -1,0 +1,461 @@
+{
+  "product": "JRC Tropical Moist Forest v1.2025, Annual Change Collection",
+  "producer": "European Commission Joint Research Centre",
+  "source": "https://forobs.jrc.ec.europa.eu/TMF/data",
+  "attribution": "Source: EC JRC; Vancutsem et al. (2021), https://doi.org/10.1126/sciadv.abe1603",
+  "run_utc": "2026-11-28T06:46:50+00:00",
+  "annual_sources": {
+    "2020": {
+      "year": 2020,
+      "filename": "JRC_TMF_AnnualChange_v1_2020_AFR_ID53_N10_E0.tif",
+      "url": "https://ies-ows.jrc.ec.europa.eu/iforce/tmf_v1/download.py?type=tile&lat=N10&lon=E0&dataset=AnnualChange_2020",
+      "download_finished_utc": "2026-11-28T06:37:00+00:00",
+      "bytes": 38630325,
+      "sha256": "2068d8620db7599ac94e35bd9d3c750d9cefd97bb6f94067e364b0a8521738dc",
+      "last_modified": null,
+      "transport": "European Commission JRC direct download",
+      "crs": "EPSG:4326",
+      "native_resolution_degrees": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "tile_shape": [
+        37246,
+        37107
+      ],
+      "tile_transform": [
+        0.00026949458523585647,
+        0.0,
+        0.0,
+        0.0,
+        -0.00026949458523585647,
+        10.03759532169471
+      ],
+      "tile_bounds": [
+        0.0,
+        0.0,
+        10.000135574346926,
+        10.03759532169471
+      ],
+      "dtype": "uint8",
+      "declared_nodata": null,
+      "mask_flags": [
+        "all_valid"
+      ],
+      "masked_source_cells_inside_envelope": 0,
+      "window_col_row_width_height": [
+        32832,
+        13249,
+        1879,
+        1414
+      ]
+    },
+    "2021": {
+      "year": 2021,
+      "filename": "JRC_TMF_AnnualChange_v1_2021_AFR_ID53_N10_E0.tif",
+      "url": "https://ies-ows.jrc.ec.europa.eu/iforce/tmf_v1/download.py?type=tile&lat=N10&lon=E0&dataset=AnnualChange_2021",
+      "download_finished_utc": "2026-11-28T06:37:10+00:00",
+      "bytes": 39458572,
+      "sha256": "2d2dd908e64d36ab2d8ef17bb351f23745285c7e0559e19f5bbb2d5cc12a2edd",
+      "last_modified": null,
+      "transport": "European Commission JRC direct download",
+      "crs": "EPSG:4326",
+      "native_resolution_degrees": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "tile_shape": [
+        37246,
+        37107
+      ],
+      "tile_transform": [
+        0.00026949458523585647,
+        0.0,
+        0.0,
+        0.0,
+        -0.00026949458523585647,
+        10.03759532169471
+      ],
+      "tile_bounds": [
+        0.0,
+        0.0,
+        10.000135574346926,
+        10.03759532169471
+      ],
+      "dtype": "uint8",
+      "declared_nodata": null,
+      "mask_flags": [
+        "all_valid"
+      ],
+      "masked_source_cells_inside_envelope": 0,
+      "window_col_row_width_height": [
+        32832,
+        13249,
+        1879,
+        1414
+      ]
+    },
+    "2022": {
+      "year": 2022,
+      "filename": "JRC_TMF_AnnualChange_v1_2022_AFR_ID53_N10_E0.tif",
+      "url": "https://ies-ows.jrc.ec.europa.eu/iforce/tmf_v1/download.py?type=tile&lat=N10&lon=E0&dataset=AnnualChange_2022",
+      "download_finished_utc": "2026-11-28T06:42:05+00:00",
+      "bytes": 40021436,
+      "sha256": "c7fb01cd68b003eb08d92cd3bc284b1af897a247e1fbe8f235572b39afa4b410",
+      "last_modified": null,
+      "transport": "European Commission JRC direct download",
+      "crs": "EPSG:4326",
+      "native_resolution_degrees": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "tile_shape": [
+        37246,
+        37107
+      ],
+      "tile_transform": [
+        0.00026949458523585647,
+        0.0,
+        0.0,
+        0.0,
+        -0.00026949458523585647,
+        10.03759532169471
+      ],
+      "tile_bounds": [
+        0.0,
+        0.0,
+        10.000135574346926,
+        10.03759532169471
+      ],
+      "dtype": "uint8",
+      "declared_nodata": null,
+      "mask_flags": [
+        "all_valid"
+      ],
+      "masked_source_cells_inside_envelope": 0,
+      "window_col_row_width_height": [
+        32832,
+        13249,
+        1879,
+        1414
+      ]
+    },
+    "2023": {
+      "ETag": "\"725be2182a28d99900ea7681af731744-7\"",
+      "Last-Modified": "Wed, 24 Jun 2026 11:12:24 GMT",
+      "bytes": 51967327,
+      "download_finished_utc": "2026-11-28T06:33:27+00:00",
+      "filename": "AnnualChange_2023.tif",
+      "sha256": "8233445b2b480fd51398efa7c3dfa78619b64fb22d6642a7f3abd022460fc129",
+      "stac": "https://data.source.coop/epoch/jrc-tmf/annual-change/N10_E0_2023/N10_E0_2023.json",
+      "url": "https://data.source.coop/epoch/jrc-tmf/v1_2025/N10_E0/AnnualChange_2023.tif",
+      "transport": "Epoch COG mirror of JRC TMF v1.2025",
+      "crs": "EPSG:4326",
+      "native_resolution_degrees": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "tile_shape": [
+        37246,
+        37107
+      ],
+      "tile_transform": [
+        0.00026949458523585647,
+        0.0,
+        0.0,
+        0.0,
+        -0.00026949458523585647,
+        10.03759532169471
+      ],
+      "tile_bounds": [
+        0.0,
+        0.0,
+        10.000135574346926,
+        10.03759532169471
+      ],
+      "dtype": "uint8",
+      "declared_nodata": null,
+      "mask_flags": [
+        "all_valid"
+      ],
+      "masked_source_cells_inside_envelope": 0,
+      "window_col_row_width_height": [
+        32832,
+        13249,
+        1879,
+        1414
+      ]
+    },
+    "2024": {
+      "year": 2024,
+      "filename": "JRC_TMF_AnnualChange_v1_2024_AFR_ID53_N10_E0.tif",
+      "url": "https://ies-ows.jrc.ec.europa.eu/iforce/tmf_v1/download.py?type=tile&lat=N10&lon=E0&dataset=AnnualChange_2024",
+      "download_finished_utc": "2026-11-28T06:37:15+00:00",
+      "bytes": 41247864,
+      "sha256": "0b7c113bcd75644f22a76fb84daba89a3e3cc863f3032bb094b5d4e143f9837c",
+      "last_modified": null,
+      "transport": "European Commission JRC direct download",
+      "crs": "EPSG:4326",
+      "native_resolution_degrees": [
+        0.00026949458523585647,
+        0.00026949458523585647
+      ],
+      "tile_shape": [
+        37246,
+        37107
+      ],
+      "tile_transform": [
+        0.00026949458523585647,
+        0.0,
+        0.0,
+        0.0,
+        -0.00026949458523585647,
+        10.03759532169471
+      ],
+      "tile_bounds": [
+        0.0,
+        0.0,
+        10.000135574346926,
+        10.03759532169471
+      ],
+      "dtype": "uint8",
+      "declared_nodata": null,
+      "mask_flags": [
+        "all_valid"
+      ],
+      "masked_source_cells_inside_envelope": 0,
+      "window_col_row_width_height": [
+        32832,
+        13249,
+        1879,
+        1414
+      ]
+    }
+  },
+  "independent_mirror_sources": {
+    "2020": {
+      "ETag": "\"4fcae1a4a0b0d276a8a9a84106ea9b5d-6\"",
+      "Last-Modified": "Wed, 24 Jun 2026 11:12:22 GMT",
+      "bytes": 48229834,
+      "download_finished_utc": "2026-11-28T06:34:04+00:00",
+      "filename": "AnnualChange_2020.tif",
+      "sha256": "93b2ac097eb61fb035248bf41050f79f022a0d4b8b13cddd0cd006cce531b7de",
+      "stac": "https://data.source.coop/epoch/jrc-tmf/annual-change/N10_E0_2020/N10_E0_2020.json",
+      "url": "https://data.source.coop/epoch/jrc-tmf/v1_2025/N10_E0/AnnualChange_2020.tif"
+    },
+    "2024": {
+      "ETag": "\"e4aa91500b7fb2834993d5a2e742ddd7-7\"",
+      "Last-Modified": "Wed, 24 Jun 2026 11:12:24 GMT",
+      "bytes": 52193427,
+      "download_finished_utc": "2026-11-28T06:32:58+00:00",
+      "filename": "AnnualChange_2024.tif",
+      "sha256": "2ee29248361ee3dc5c15ad384b7fa8d808b9eb59a943492fd94b106b7e50fcc4",
+      "stac": "https://data.source.coop/epoch/jrc-tmf/annual-change/N10_E0_2024/N10_E0_2024.json",
+      "url": "https://data.source.coop/epoch/jrc-tmf/v1_2025/N10_E0/AnnualChange_2024.tif"
+    }
+  },
+  "annual_class_codes": {
+    "0": "Undefined / source-masked (excluded)",
+    "1": "Undisturbed tropical moist forest",
+    "2": "Degraded tropical moist forest",
+    "3": "Deforested land",
+    "4": "Tropical moist forest regrowth",
+    "5": "Permanent and seasonal water",
+    "6": "Other land cover"
+  },
+  "project_transition_codes": {
+    "0": "Same annual class",
+    "1": "Degradation (1 to 2)",
+    "2": "Deforestation (1, 2 or 4 to 3)",
+    "3": "Post-deforestation regrowth (3 to 4)",
+    "4": "Other land cover to regrowth (6 to 4)",
+    "5": "Other class transition"
+  },
+  "output_raster_nodata": 255,
+  "envelope": {
+    "file": "analytical_envelope_concave_20261125.geojson",
+    "sha256": "2e197c0d87838ccef3af93b1fca8bda472d77b705074a438e9080362f555c841"
+  },
+  "working_sites": {
+    "file": "wdpca_working_boundaries_20261128.geojson",
+    "sha256": "5e369930ee27b951f5d081e82bdd46b04a7e89c285c86634137522b0cdbef140",
+    "site_ids": {
+      "Afi Mountain": 354003,
+      "Afi River": 36919,
+      "Mbe Mountains": 354002,
+      "Okwangwo": 20299
+    },
+    "source_query": "https://data-gis.unep-wcmc.org/server/rest/services/ProtectedSites/The_World_Database_of_Protected_Areas/MapServer/1/query?where=site_id+IN+%28354003%2C36919%2C354002%2C20299%29&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+    "all_sites_clipped_to_envelope": true
+  },
+  "native_window": {
+    "shape": [
+      1414,
+      1879
+    ],
+    "bounds": [
+      8.84804622246364,
+      6.0859962183813465,
+      9.354426548121815,
+      6.467061561904847
+    ],
+    "transform": [
+      0.00026949458523585647,
+      0.0,
+      8.84804622246364,
+      0.0,
+      -0.00026949458523585647,
+      6.467061561904847
+    ],
+    "median_cell_ha": 0.08887586352881044,
+    "common_valid_cells": 1466111,
+    "common_valid_ha": 130302.35003573413,
+    "excluded_cells": 1,
+    "all_cells_partition_by_site_and_matrix": true
+  },
+  "preliminary_reproduction": {
+    "matches_preliminary": true,
+    "independent_method": "Shapely intersects_xy on explicit native cell centres; per-value counts",
+    "centre_mask_difference_cells": 0,
+    "checked_against_epoch_mirror": true,
+    "all_cell_centres": 1466112,
+    "common_valid_endpoint_cells": 1466111,
+    "valid_in_2020_only": 0,
+    "valid_in_2024_only": 0,
+    "valid_endpoint_area_ha": 130302.35003573413,
+    "by_year": {
+      "2020": {
+        "class_cells_all_centres": {
+          "0": 1,
+          "1": 1269674,
+          "2": 113590,
+          "3": 36946,
+          "4": 5806,
+          "5": 59,
+          "6": 40036
+        },
+        "class_pct_all_centres_unweighted": {
+          "0": 6.820761306093941e-05,
+          "1": 86.60143290553519,
+          "2": 7.7477027675921075,
+          "3": 2.5199984721494673,
+          "4": 0.39601340143181424,
+          "5": 0.0040242491705954255,
+          "6": 2.73075999650777
+        },
+        "class_pct_paired_valid_unweighted": [
+          0.0,
+          86.60149197434573,
+          7.747708052118837,
+          2.5200001909814467,
+          0.396013671543287,
+          0.0040242519154416005,
+          2.7307618590952525
+        ],
+        "class_pct_paired_valid_area_weighted": [
+          0.0,
+          86.60252328876126,
+          7.747322931772219,
+          2.519790485845343,
+          0.3959778561752661,
+          0.004024309066114701,
+          2.730361128379783
+        ],
+        "expected_undisturbed_degraded_pct_rounded": [
+          86.6,
+          7.75
+        ]
+      },
+      "2024": {
+        "class_cells_all_centres": {
+          "0": 1,
+          "1": 1228275,
+          "2": 145439,
+          "3": 42456,
+          "4": 11257,
+          "5": 68,
+          "6": 38616
+        },
+        "class_pct_all_centres_unweighted": {
+          "0": 6.820761306093941e-05,
+          "1": 83.77770593242535,
+          "2": 9.920047035969967,
+          "3": 2.8958224201152434,
+          "4": 0.7678131002269949,
+          "5": 0.00463811768814388,
+          "6": 2.633905185961236
+        },
+        "class_pct_paired_valid_unweighted": [
+          0.0,
+          83.77776307523783,
+          9.92005380220188,
+          2.895824395287942,
+          0.7678136239343406,
+          0.004638120851695403,
+          2.633906982486319
+        ],
+        "class_pct_paired_valid_area_weighted": [
+          0.0,
+          83.77884297283441,
+          9.919627003017192,
+          2.8956265329943087,
+          0.7677473340043225,
+          0.004638140935590799,
+          2.6335180162141896
+        ],
+        "expected_undisturbed_degraded_pct_rounded": [
+          83.78,
+          9.92
+        ]
+      }
+    }
+  },
+  "forest_definitions": {
+    "strict": [
+      1
+    ],
+    "broad": [
+      1,
+      2
+    ],
+    "with_regrowth": [
+      1,
+      2,
+      4
+    ]
+  },
+  "patch_support": [
+    {
+      "factor": 1,
+      "cells": 1466111,
+      "geodesic_ha": 130302.35003573413
+    },
+    {
+      "factor": 3,
+      "cells": 162903,
+      "geodesic_ha": 130303.77087968994
+    }
+  ],
+  "neighbours": [
+    4,
+    8
+  ],
+  "minimum_patch_ha": [
+    0,
+    0.5,
+    5
+  ],
+  "concentration_grid": {
+    "width_degrees": 0.05,
+    "min_coverage_pct": 25
+  },
+  "software": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "rasterio": "1.4.4",
+    "gdal": "3.10.3",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.1"
+  }
+}

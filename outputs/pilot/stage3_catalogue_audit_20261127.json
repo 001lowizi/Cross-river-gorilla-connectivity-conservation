@@ -1,0 +1,257 @@
+{
+  "date": "20261127",
+  "accessed_utc": "2026-11-27T18:52:06.383606+00:00",
+  "endpoint": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+  "bbox_wgs84": [
+    8.84809,
+    6.08622,
+    9.35425,
+    6.46688
+  ],
+  "catalogue": "data/interim/s2_l2a_catalogue_2020_2024.csv",
+  "catalogue_sha256": "1cbd668735ea0bc836c60739c3fc8dca2e7f439e6e87075856d7508ccaa65bf3",
+  "catalogue_rows": 1465,
+  "unique_dates": 359,
+  "distinct_tile_date_pairs": 1436,
+  "extra_product_records": 29,
+  "dates_by_year": {
+    "2020": 71,
+    "2021": 72,
+    "2022": 73,
+    "2023": 72,
+    "2024": 71
+  },
+  "baselines": {
+    "0400": 4,
+    "0500": 575,
+    "0510": 738,
+    "0511": 148
+  },
+  "dates_with_all_four_tile_ids": 359,
+  "archived_stage2_dates": 359,
+  "dates_added_relative_to_archive": [],
+  "archived_dates_missing_from_refresh": [],
+  "query_quarters": [
+    {
+      "start": "2020-01-01",
+      "end_exclusive": "2020-04-01",
+      "pages": [
+        {
+          "products": 68,
+          "sha256": "37ae85074f81b2c0dfe44fae64674b44f47623b8625de45420e0a8da793f3971"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2020-04-01",
+      "end_exclusive": "2020-07-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "cacf2b35a50fc56a4fbd94896ce601853f633318adf44ec2b4011e15bff3c254"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2020-07-01",
+      "end_exclusive": "2020-10-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "940c48e2b50c0fd31e40184350f845c89850b9f9c527a71d2c22d6074500aab1"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2020-10-01",
+      "end_exclusive": "2021-01-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "d6e74b47decec14df93c4c83d3a2f1455b55757559e7b8ca145ce23f1ee966df"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2021-01-01",
+      "end_exclusive": "2021-04-01",
+      "pages": [
+        {
+          "products": 75,
+          "sha256": "93ed0a37e809fac71bb5c785b290a46feb6d64a4f2e008d3aa6d0e21c79a2b13"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2021-04-01",
+      "end_exclusive": "2021-07-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "2ea34416d11d5ca6c0e259300895276c162c5a703639fe1eed91d8d791a34fe6"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2021-07-01",
+      "end_exclusive": "2021-10-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "e2ba1def1c8ad7f2ac07e95a71b4c952fdf06c6f14c13a7e407a38fd504b3f71"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2021-10-01",
+      "end_exclusive": "2022-01-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "eb81047556dd0a06c7db81980c37c9015d2b9f0682ca1b98f6415e670fd45f21"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2022-01-01",
+      "end_exclusive": "2022-04-01",
+      "pages": [
+        {
+          "products": 75,
+          "sha256": "f00da8084b91577f3cd528bb096e89f782c7321284df9aec7f3d035489ad190e"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2022-04-01",
+      "end_exclusive": "2022-07-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "0015d1b76fecc29567346ec4f3a3fb08d3dd66e40e22d5ca5a02cbde6a3c04b7"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2022-07-01",
+      "end_exclusive": "2022-10-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "8bc1a66d791897b1413318a0674d8a253f22c7927818f2f0ba1de5804f37711f"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2022-10-01",
+      "end_exclusive": "2023-01-01",
+      "pages": [
+        {
+          "products": 76,
+          "sha256": "9fbb52e339fc93cf90d5d6a0d1dd13b382d6a7083a531a0721d6b5779f02e680"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2023-01-01",
+      "end_exclusive": "2023-04-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "bf4598105367785ac62a4bc35650a91504a0f7bd751d580352c6ee087bca4c7d"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2023-04-01",
+      "end_exclusive": "2023-07-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "b602e2700076818a56ea65ba79fec37b59d68d6dc7d5d443d4655df6f58e7881"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2023-07-01",
+      "end_exclusive": "2023-10-01",
+      "pages": [
+        {
+          "products": 75,
+          "sha256": "6447c31d4b68f8a656fea0838b7fe419e87f11abff5bdee374dd60bee6ce6dc0"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2023-10-01",
+      "end_exclusive": "2024-01-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "99f6e7a142e3021778ca89fc8952ee7c19e86a678381cdeb176b22d5469b8eae"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2024-01-01",
+      "end_exclusive": "2024-04-01",
+      "pages": [
+        {
+          "products": 68,
+          "sha256": "856833e10677e992abeeb1c906ae9ac4b57e4579a2cf9143dd6af64bf81d6d16"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2024-04-01",
+      "end_exclusive": "2024-07-01",
+      "pages": [
+        {
+          "products": 72,
+          "sha256": "5cc135876849f58a6fea4dc073b28f32a00136015f8b85855107d1d74b6eb764"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2024-07-01",
+      "end_exclusive": "2024-10-01",
+      "pages": [
+        {
+          "products": 76,
+          "sha256": "04e2a95ec3291059a6b4a5d93e0990dc1e087421b79409019d3f9412db80e784"
+        }
+      ],
+      "excluded_other_tiles": {}
+    },
+    {
+      "start": "2024-10-01",
+      "end_exclusive": "2025-01-01",
+      "pages": [
+        {
+          "products": 88,
+          "sha256": "fdaddd81abdd3533351ddcd742d72ae39e3f353d4d37502c499e56c86103144e"
+        }
+      ],
+      "excluded_other_tiles": {}
+    }
+  ],
+  "scope": "New CDSE catalogue metadata snapshot; no raster coverage or classification inference."
+}

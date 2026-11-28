@@ -84,8 +84,10 @@ from pyproj import Transformer
 from rasterio.windows import Window, from_bounds
 from rasterio.transform import from_origin
 from rasterio.features import rasterize
+from requests.adapters import HTTPAdapter
 from shapely.geometry import box, mapping
 from shapely.ops import unary_union
+from urllib3.util.retry import Retry
 
 # ---------------------------------------------------------------- paths
 PROJECT = Path(__file__).resolve().parents[1]
@@ -103,14 +105,15 @@ from cross_river_gorilla.visualization import (
     figure_caption, map_frame, reflectance_rgb, save_qc_figure,
 )
 from cross_river_gorilla.pilot_completion import (
-    ContainerSigner, base_crop_cache_id, complete_same_date_records,
-    supplement_cache_directory, temporal_support,
+    ContainerSigner, RecoveryTileReads, base_crop_cache_id, complete_same_date_records,
+    read_product_metadata, supplement_cache_directory, temporal_support,
 )
 
 STAC_URL = "https://planetarycomputer.microsoft.com/api/stac/v1"
 SIGN_URL = "https://planetarycomputer.microsoft.com/api/sas/v1/sign"
 COLLECTION = "sentinel-2-l2a"
 TILES = ["T32NMM", "T32NNM"]          # the two MGRS tiles our AOIs fall in
+EXTRA_TILES: list[str] = []
 ANALYSIS_CRS = "EPSG:32632"
 TEMP_CATALOGUE = Path(
     r"C:\Users\lowizi\AppData\Local\Temp\opencode\habitat_research\s2_l2a_catalogue_2020_2024.csv"
@@ -165,6 +168,10 @@ def sample_dates(cat: pd.DataFrame, periods: dict, maximum: int) -> list[str]:
 _sign_fail_until = 0.0
 _item_cache: dict[tuple[str, str], dict | None] = {}
 BBOX: list[float] = []
+_stac_session = requests.Session()
+_stac_session.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=2, backoff_factor=1, allowed_methods={"GET"}, status_forcelist=(429, 502, 503, 504),
+)))
 
 
 def authorize_asset(href: str, fresh: bool = False) -> str:
@@ -211,15 +218,15 @@ def pc_item_for(date: str, tile: str) -> dict | None:
     key = (date, tile)
     if key in _item_cache:
         return _item_cache[key]
-    r = requests.post(
+    r = _stac_session.get(
         f"{STAC_URL}/search",
-        json={"collections": [COLLECTION], "bbox": BBOX or [8.8, 6.0, 9.4, 6.5],
-              "datetime": f"{date}T00:00:00Z/{date}T23:59:59Z", "limit": 100},
-        timeout=60,
+        params={"collections": COLLECTION, "bbox": ",".join(map(str, BBOX or [8.8, 6.0, 9.4, 6.5])),
+                "datetime": f"{date}T00:00:00Z/{date}T23:59:59Z", "limit": 100},
+        timeout=(12, 45),
     )
     r.raise_for_status()
     features = r.json().get("features", [])
-    for wanted in list(dict.fromkeys(TILES + [tile])):
+    for wanted in dict.fromkeys(TILES + EXTRA_TILES + [tile]):
         matches = [f for f in features if wanted in f["id"]]
         matches.sort(key=lambda f: (baseline_tuple(f["properties"].get("s2:processing_baseline", "0")),
                                     f["id"]), reverse=True)
@@ -343,8 +350,9 @@ def decorate_map(ax, bounds, bar_m: int = 2000, pad: float = 0.04) -> None:
 
 
 def save_fig(fig, name: str, bottom: float = 0.18) -> None:
-    save_qc_figure(fig, FIG_DIR, name, bottom=bottom)
-    log(f"Figure -> outputs/figures/{name}.png")
+    folder = FIG_DIR / f"stage3_{RUN_DATE}"
+    save_qc_figure(fig, folder, name, bottom=bottom)
+    log(f"Figure -> {folder.relative_to(PROJECT).as_posix()}/{name}.png")
 
 
 def footnote(fig, text: str, y: float = 0.015) -> None:
@@ -632,14 +640,20 @@ def fig8_seam_check(comp: dict, bounds, seam_x: float, agg: dict) -> None:
 
 
 # ---------------------------------------------------------------- main
-def main(retry_failed: bool = False) -> int:
+def main(retry_failed: bool = False, dates_per_month: int | None = None) -> int:
     t0 = time.time()
     settings = load_settings()
+    if dates_per_month is not None:
+        if not 1 <= dates_per_month <= settings["date_sampling"]["max_dates_per_month"]:
+            raise ValueError("The repeat must stay within the configured monthly sampling cap")
+        settings["date_sampling"]["max_dates_per_month"] = dates_per_month
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    global STAC_URL, SIGN_URL, COLLECTION, TILES, ANALYSIS_CRS
+    global STAC_URL, SIGN_URL, COLLECTION, TILES, EXTRA_TILES, ANALYSIS_CRS
     STAC_URL, SIGN_URL = settings["stac_url"], settings["sign_url"]
     COLLECTION, TILES = settings["collection"], settings["tiles"]
+    EXTRA_TILES = list(dict.fromkeys(t for tiles in settings["footprint_completion"]["aoi_extra_tiles"].values()
+                                    for t in tiles))
     ANALYSIS_CRS = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))["crs"]["analysis"]
     PERIODS.clear()
     PERIODS.update(settings["periods"])
@@ -676,6 +690,12 @@ def main(retry_failed: bool = False) -> int:
     except FileNotFoundError as exc:
         log(f"ERROR: {exc}")
         return 1
+    catalogue_sha = hashlib.sha256(catalogue_path.read_bytes()).hexdigest()
+    prior_cfg = OUT_DIR / f"compositing_run_config_{RUN_DATE}.json"
+    if prior_cfg.exists():
+        previous = json.loads(prior_cfg.read_text(encoding="utf-8"))
+        if previous.get("settings") != settings or previous.get("catalogue_sha256") != catalogue_sha:
+            raise ValueError("This output date already has a different catalogue or sampling plan")
     all_dates = sample_dates(cat, PERIODS, settings["date_sampling"]["max_dates_per_month"])
     cloud_lookup = {(r["date"], r["tile"]): float(r["cloud_cover"])
                     for _, r in cat.iterrows()}
@@ -737,8 +757,8 @@ def main(retry_failed: bool = False) -> int:
     aoi_names = list(aoi_bounds_map)
     data: dict[str, dict] = {a: {} for a in aoi_names}
     src_rows, stats_rows, failures, cached_failures, new_base_dates = [], [], [], [], []
-    env_options = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_TIMEOUT": "45",
-                   "GDAL_HTTP_MAX_RETRY": "2", "GDAL_HTTP_RETRY_DELAY": "1",
+    env_options = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_TIMEOUT": "25",
+                   "GDAL_HTTP_MAX_RETRY": "1", "GDAL_HTTP_RETRY_DELAY": "1",
                    "GDAL_CACHEMAX": 64 * 1024 * 1024}
 
     for di, date in enumerate(all_dates, 1):
@@ -773,8 +793,7 @@ def main(retry_failed: bool = False) -> int:
                     raise ValueError("No matching PC STAC item")
                 props = item["properties"]
                 xml_href = item["assets"]["product-metadata"]["href"]
-                response = requests.get(sign(xml_href), timeout=60)
-                response.raise_for_status()
+                response = read_product_metadata(xml_href, sign)
                 radiometry = parse_radiometry(response.text, bands, props["s2:processing_baseline"])
                 here = [a for a in aoi_names if tile in aoi_tiles[a]]
                 tile_arrays = {a: {"bands": {}} for a in here}
@@ -900,13 +919,16 @@ def main(retry_failed: bool = False) -> int:
             "failure_scope": "failed_base_tile_recovery",
         })
         log(f"Recovering/resuming failed base tiles for {date}; valid cached vectors keep priority")
-        recovered = complete_same_date_records(
-            data, stats_rows, [date], recovery_settings, aoi_bounds_map, inside_map,
-            base_footprints, recovery_cache, pc_item_for, sign, read_crop, env_options,
-            retry_failed=retry_failed)
+        with RecoveryTileReads(sign, env_options) as tile_reads:
+            recovered = complete_same_date_records(
+                data, stats_rows, [date], recovery_settings, aoi_bounds_map, inside_map,
+                base_footprints, recovery_cache, pc_item_for, sign, read_crop, env_options,
+                retry_failed=retry_failed, tile_reads=tile_reads)
         src_rows.extend(recovered["sources"])
         recovery_records.extend(recovered["records"])
         recovery_failures.extend(recovered["failures"])
+        log(f"  {date}: {sum(row['status'] == 'ok' for row in recovered['records'])}/"
+            f"{len(recovered['records'])} recovery crops readable")
     historical_pairs = {(r["date"], r["tile"]) for r in cached_failures}
     failures = [r for r in failures if (r["date"], r["tile"]) not in historical_pairs] + recovery_failures
 
@@ -921,7 +943,7 @@ def main(retry_failed: bool = False) -> int:
             if attempt["status"] == "read_failed":
                 prior_northern_failures.append({"date": meta["date"], "tile": meta["tile"],
                                                "error_type": attempt.get("error_type"), "scope": "afi_complex_northern_supplement"})
-    log("Completing/resuming the northern Afi footprint on the same 40 sampled dates")
+    log(f"Completing/resuming the northern Afi footprint on the same {len(all_dates)} sampled dates")
     completion = complete_same_date_records(
         data, stats_rows, all_dates, settings, aoi_bounds_map, inside_map, base_footprints,
         north_cache, pc_item_for, sign, read_crop, env_options, retry_failed=retry_failed)
@@ -1077,7 +1099,8 @@ def main(retry_failed: bool = False) -> int:
                "completion_helper_sha256": hashlib.sha256(
                    (PROJECT / "src/cross_river_gorilla/pilot_completion.py").read_bytes()).hexdigest(),
                "catalogue": settings["catalogue_path"],
-               "catalogue_sha256": hashlib.sha256(catalogue_path.read_bytes()).hexdigest(),
+               "catalogue_sha256": catalogue_sha,
+               "dates_per_month_override": dates_per_month,
                "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                "software": {"python": platform.python_version(), "numpy": np.__version__,
                             "pandas": pd.__version__, "rasterio": rasterio.__version__,
@@ -1113,7 +1136,8 @@ def main(retry_failed: bool = False) -> int:
             fig8_seam_check(comp, aoi_bounds_map["tile_seam"], seam_x, agg)
     fig6_scene_vs_clear(ok_stats)
     fig7_valid_fraction_timeseries(ok_stats, all_dates)
-    summary["figures"] = sorted(p.name for p in FIG_DIR.glob("fig*.png"))
+    summary["figures"] = sorted(p.relative_to(FIG_DIR).as_posix()
+                                for p in (FIG_DIR / f"stage3_{RUN_DATE}").glob("fig*.png"))
     (OUT_DIR / f"compositing_summary_{RUN_DATE}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     log(f"Pilot complete: {summary['records_ok']} AOI-date records, {len(failures)} recorded failures; "
         f"{time.time() - t0:.0f}s. No classification performed.")
@@ -1124,4 +1148,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--retry-failed", action="store_true",
                         help="One bounded pass over cached failed crops; never re-read a successful crop")
-    sys.exit(main(retry_failed=parser.parse_args().retry_failed))
+    parser.add_argument("--date", default=RUN_DATE, help="Separate evidence filename suffix YYYYMMDD")
+    parser.add_argument("--dates-per-month", type=int, help="Smaller bounded repeat within the monthly sampling cap")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[0-9]{8}", args.date):
+        parser.error("--date must be YYYYMMDD")
+    RUN_DATE = args.date
+    sys.exit(main(retry_failed=args.retry_failed, dates_per_month=args.dates_per_month))

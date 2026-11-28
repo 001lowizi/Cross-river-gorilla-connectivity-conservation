@@ -1,0 +1,31 @@
+area,event_code,event,unique_cells,unique_ha,common_valid_ha,pct_valid_area
+Full envelope,1,Degradation (1 to 2),33527,2979.68866514,130302.35003573,2.28674975
+Full envelope,2,"Deforestation (1, 2 or 4 to 3)",9602,853.37976156,130302.35003573,0.65492277
+Full envelope,3,Post-deforestation regrowth (3 to 4),4092,363.65655984,130302.35003573,0.27908672
+Full envelope,4,Other land cover to regrowth (6 to 4),1420,126.18885100,130302.35003573,0.09684311
+Full envelope,1 or 2,Degradation or deforestation,43104,3830.84645339,130302.35003573,2.93996728
+Afi Mountain,1,Degradation (1 to 2),2961,263.12840595,10396.90699549,2.53083351
+Afi Mountain,2,"Deforestation (1, 2 or 4 to 3)",525,46.65431857,10396.90699549,0.44873267
+Afi Mountain,3,Post-deforestation regrowth (3 to 4),1114,98.99605678,10396.90699549,0.95216834
+Afi Mountain,4,Other land cover to regrowth (6 to 4),443,39.36665912,10396.90699549,0.37863818
+Afi Mountain,1 or 2,Degradation or deforestation,3486,309.78272453,10396.90699549,2.97956618
+Afi River,1,Degradation (1 to 2),13293,1181.49448191,31014.72767884,3.80946270
+Afi River,2,"Deforestation (1, 2 or 4 to 3)",4164,370.09895014,31014.72767884,1.19330066
+Afi River,3,Post-deforestation regrowth (3 to 4),1135,100.87425489,31014.72767884,0.32524630
+Afi River,4,Other land cover to regrowth (6 to 4),202,17.95103998,31014.72767884,0.05787908
+Afi River,1 or 2,Degradation or deforestation,17444,1550.43795146,31014.72767884,4.99903777
+Mbe Mountains,1,Degradation (1 to 2),1824,162.10572696,8604.41343613,1.88398347
+Mbe Mountains,2,"Deforestation (1, 2 or 4 to 3)",252,22.39576957,8604.41343613,0.26028235
+Mbe Mountains,3,Post-deforestation regrowth (3 to 4),51,4.53249505,8604.41343613,0.05267640
+Mbe Mountains,4,Other land cover to regrowth (6 to 4),12,1.06656258,8604.41343613,0.01239553
+Mbe Mountains,1 or 2,Degradation or deforestation,2074,184.32374902,8604.41343613,2.14220005
+Okwangwo,1,Degradation (1 to 2),4688,416.60146394,58642.37943871,0.71041023
+Okwangwo,2,"Deforestation (1, 2 or 4 to 3)",952,84.60427833,58642.37943871,0.14427156
+Okwangwo,3,Post-deforestation regrowth (3 to 4),411,36.52131396,58642.37943871,0.06227802
+Okwangwo,4,Other land cover to regrowth (6 to 4),272,24.16833796,58642.37943871,0.04121309
+Okwangwo,1 or 2,Degradation or deforestation,5639,501.11686997,58642.37943871,0.85453025
+Intervening matrix,1,Degradation (1 to 2),10761,956.35858638,21643.92248656,4.41860105
+Intervening matrix,2,"Deforestation (1, 2 or 4 to 3)",3709,329.62644494,21643.92248656,1.52295151
+Intervening matrix,3,Post-deforestation regrowth (3 to 4),1381,122.73243916,21643.92248656,0.56705266
+Intervening matrix,4,Other land cover to regrowth (6 to 4),491,43.63625135,21643.92248656,0.20160972
+Intervening matrix,1 or 2,Degradation or deforestation,14461,1285.18515841,21643.92248656,5.93785696

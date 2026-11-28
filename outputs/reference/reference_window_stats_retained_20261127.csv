@@ -1,0 +1,24 @@
+aoi,source,statistic,label,native_cell_count,native_denominator,display_10m_cell_count,display_10m_denominator
+afi_complex,esa_worldcover_2020_v100,class_fraction,Tree cover,278847,308025,237206,262144
+afi_complex,esa_worldcover_2020_v100,class_fraction,Shrubland,394,308025,330,262144
+afi_complex,esa_worldcover_2020_v100,class_fraction,Grassland,24481,308025,20970,262144
+afi_complex,esa_worldcover_2020_v100,class_fraction,Bare/sparse,4303,308025,3638,262144
+afi_complex,esa_worldcover_2021_v200,class_fraction,Tree cover,287127,308025,244282,262144
+afi_complex,esa_worldcover_2021_v200,class_fraction,Shrubland,5,308025,5,262144
+afi_complex,esa_worldcover_2021_v200,class_fraction,Grassland,20655,308025,17652,262144
+afi_complex,esa_worldcover_2021_v200,class_fraction,Bare/sparse,233,308025,200,262144
+afi_complex,esa_worldcover_2021_v200,class_fraction,Permanent water,5,308025,5,262144
+afi_complex,hansen_gfc_v1.12_treecover2000,valid_land_support,Valid land cells using Hansen datamask,34225,34225,262144,262144
+afi_complex,hansen_gfc_v1.12_lossyear,valid_land_support,Valid land cells using Hansen datamask,34225,34225,262144,262144
+okwangwo,esa_worldcover_2020_v100,class_fraction,Tree cover,307739,307739,261802,261802
+okwangwo,esa_worldcover_2021_v200,class_fraction,Tree cover,307735,307739,261798,261802
+okwangwo,esa_worldcover_2021_v200,class_fraction,Grassland,4,307739,4,261802
+okwangwo,hansen_gfc_v1.12_treecover2000,valid_land_support,Valid land cells using Hansen datamask,34189,34189,261802,261802
+okwangwo,hansen_gfc_v1.12_lossyear,valid_land_support,Valid land cells using Hansen datamask,34189,34189,261802,261802
+matrix_east,esa_worldcover_2020_v100,class_fraction,Tree cover,110108,110118,93846,93856
+matrix_east,esa_worldcover_2020_v100,class_fraction,Grassland,8,110118,8,93856
+matrix_east,esa_worldcover_2020_v100,class_fraction,Bare/sparse,2,110118,2,93856
+matrix_east,esa_worldcover_2021_v200,class_fraction,Tree cover,110108,110118,93846,93856
+matrix_east,esa_worldcover_2021_v200,class_fraction,Grassland,10,110118,10,93856
+matrix_east,hansen_gfc_v1.12_treecover2000,valid_land_support,Valid land cells using Hansen datamask,12217,12217,93856,93856
+matrix_east,hansen_gfc_v1.12_lossyear,valid_land_support,Valid land cells using Hansen datamask,12217,12217,93856,93856

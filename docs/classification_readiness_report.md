@@ -3,7 +3,7 @@
 **Project:** Recent Forest-Cover Dynamics and Forest Structural Connectivity across the Nigerian Cross River Gorilla Landscape, 2020–2024
 **Date:** 27 November 2026
 **Stage:** Stage 3 — classification readiness and reference-data assessment. **This is a readiness assessment. No classification has been run, no class map exists, and no accuracy figure is claimed anywhere in this project.**
-**Companion documents:** `reference_data_assessment.md` (Task D), `classification_method_recommendation.md` (Task E), `sentinel2_pilot_report.md` (Stage 2), `methodology.md`, `research_decision_log.md` (D11–D15).
+**Companion documents:** `reference_data_assessment.md` (Task D), `classification_method_recommendation.md` (Task E), `sentinel2_pilot_report.md` (Stage 2), `methodology.md`, `research_decision_log.md` (D11–D19), and the [Stage-4 imagery audit](high_resolution_reference_imagery_audit.md).
 **Evidence base:** `outputs/pilot/*` (Stage-2 SCL pilot), `outputs/compositing/*` and `data/interim/stage3_reflectance/*` (Stage-3 reflectance experiment), `outputs/figures/fig3|fig6|fig8*`, the restored repository baseline at commit `cf5d583`, and the environment record in `environment_setup_report.md`.
 
 ### Reading rules used throughout
@@ -57,7 +57,7 @@ The Stage-2 pilot (`notebooks/02_sentinel2_readiness_pilot.py`, `outputs/pilot/s
 
 **Yes, with declared limits.** `notebooks/02_sentinel2_readiness_pilot.py` (restored and hash-verified against the project repository) is reusable for catalogue/seam/metadata work and for reproducing the SCL point reads.
 
-**Evidence gap, stated plainly:** the Stage-3 audit artifacts referenced by decision D11 — `notebooks/00_audit_existing_pilot.py` and `outputs/pilot/stage3_existing_pilot_audit_20261125.json` — are **not present in this workspace copy and not present in the project repository**. The corrections are preserved in D11's text and in the monthly/per-tile tables that the audit produced, but the audit script itself cannot be re-run from here. Re-running `notebook 02` regenerates the original (uncorrected) summary; the D11 corrections must be re-applied when interpreting it. This is recorded as a reproducibility defect, not silently patched.
+**Original audit:** the D11 script and `outputs/pilot/stage3_existing_pilot_audit_20261125.json` are absent from the old repository. The D11 corrections remain in the decision log. The new `notebooks/00_audit_existing_pilot.py` refreshes the Copernicus catalogue and checks it against the archived dates (§5.1); it documents a new retrieval.
 
 **Verdict on Task A:** the pilot legitimately establishes *availability and mask behaviour at points*, nothing about full-area composite quality. Sample-point results must never be presented as representative of the study area.
 
@@ -187,7 +187,7 @@ Recorded because readiness includes reproducibility:
 2. **37 repository files were missing from the workspace copy** and have been restored from the project repository pinned to commit `cf5d583`, every file verified against its Git blob SHA-1 and scanned (no executable headers, no obfuscation, no encoded/script payloads).
 3. **Reconstructed code:** `preprocessing.py`, `pilot_completion.py` and the required `visualization.py` functions in `src/cross_river_gorilla/`, plus the bounded pilot settings in `config/project_config.yaml`. Their contracts were recovered from source callers, tests, the decision log and surviving cache formats. The 3.12 completion bytecode was inspected as data for names and cache contracts; it was not executed. These are reconstructed sources, not recovered originals.
 4. **Verification:** all **30 available source tests passed** under Python 3.10.11. The retained-evidence validator checked three NPZ windows, found a pixel-for-pixel match with the surviving Afi GeoTIFF, and reconciled all 40 footprint rows. Further offline checks matched 28 base window/date QC rows to paired masks and reproduced three real same-date merge counts. The Okwangwo and eastern-matrix GeoTIFFs are absent; both windows are preserved in the NPZ.
-5. **Historical replay:** `notebooks/03_reflectance_compositing_pilot.py` reaches the catalogue check but the original per-product audit CSV is missing (`data/interim/s2_l2a_catalogue_2020_2024.csv` in the reconstructed configuration). Full validation in `notebooks/05_validate_readiness_outputs.py` requires the original summary/run config, provenance tables, matching source versions and reference outputs. The original Task A/Task D scripts and the reference tests also remain unavailable as source. The archived run hashes must not be replaced with reconstructed-code hashes.
+5. **Historical replay:** the original per-product audit, run manifests and most paired crops are still missing. The old GitHub repository was checked across its only commit, branches, tags, releases and Actions artifacts. Full validation of the original run requires its original inputs and source versions. The fresh checks below have their own hashes and dates.
 
 To repeat the offline checks from the workspace root:
 
@@ -197,6 +197,13 @@ $project = 'flood cross river/habitat conservation/cross-river-gorilla-forest-co
 .\.venv\Scripts\python.exe -B "$project/notebooks/05_validate_readiness_outputs.py" --date 20261125 --retained-evidence
 ```
 
+### 5.1 New evidence generated after checking the previous repository
+
+- **Catalogue:** [the 20261127 CDSE audit](../outputs/pilot/stage3_catalogue_audit_20261127.json) records **1,465 products across the same 359 dates and 1,436 tile/date pairs** as the archived date inventory. The archived report lists 1,466 products. All 40 original pilot dates are reproduced by the four-per-month selection rule on the fresh catalogue. The new CSV is at `data/interim/s2_l2a_catalogue_2020_2024.csv`; the audit records the query partitions and CSV checksum.
+- **Reference products:** [window counts](../outputs/reference/reference_window_stats_retained_20261127.csv) and [source checksums](../outputs/reference/reference_summary_retained_20261127.json) record actual WorldCover 2020/2021 and Hansen v1.12 reads for Afi Complex, Okwangwo and Matrix East. These checks use the retained reflectance preview and have their own provenance. The independent label count is zero.
+- **Fresh reflectance repeat:** after grouped recovery, the separately dated ten-date sample finished with **70 of 70 readable window/date records**, **10 of 10 northern Afi windows** and zero active read failures. The [offline report](../outputs/reports/stage3_output_validation_20261127.json) covers 42 period/window composites and three recomputed preview medians. The original 20261125 run remains documented separately (D18–D19).
+- **Software and file checks:** all **34 source tests** passed after the recovery improvements. Microsoft Defender scanned the refreshed catalogue, reference outputs and recovery/northern-window caches.
+
 ## 6. Visual evidence (Task F)
 
 | Figure | Evidence |
@@ -205,7 +212,7 @@ $project = 'flood cross river/habitat conservation/cross-river-gorilla-forest-co
 | 2. Reflectance preview | [Six-band pilot composite, displayed as true colour in three windows](../outputs/figures/fig2_example_reflectance_composite_20261127.png) |
 | 3. Seasonal comparison | [Okwangwo Nov–Feb and Dec–Feb composites](../outputs/figures/fig3_seasonal_composite_comparison.png) |
 | 4. Usable observations | [Per-pixel counts in three windows](../outputs/figures/fig4_valid_observation_coverage_20261127.png) |
-| 5. Reference comparison | Pending reproducible product/window reads; see [reference-data assessment](reference_data_assessment.md#2-measured-window-statistics-this-stage). |
+| 5. Reference comparison | [Okwangwo: archived Sentinel-2 reflectance with newly read WorldCover 2021 and Hansen year-2000 canopy](../outputs/figures/stage3_retained_20261127/fig5_reference_data_comparison.png). See the [reference-data assessment](reference_data_assessment.md#2-measured-window-statistics-this-stage) for the different data dates and supports. |
 
 ---
 

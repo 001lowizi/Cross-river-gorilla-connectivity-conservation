@@ -1,18 +1,18 @@
-# Forest-Cover Dynamics and Structural Habitat Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)
+# Forest Condition and Structural Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)
 
-Publication-oriented research project for assessing forest-cover dynamics and structural habitat connectivity across the Nigerian Cross River gorilla landscape (Afi Mountain Wildlife Sanctuary, Afi River Forest Reserve, Mbe Mountains Community Wildlife Sanctuary, Okwangwo Division of Cross River National Park, and the intervening landscape), 2020–2024.
+Conservation landscape assessment covering Afi Mountain Wildlife Sanctuary, Afi River Forest Reserve, Mbe Mountains, the Okwangwo Division of Cross River National Park within the Nigerian study envelope, and the intervening landscape. The current analysis uses the European Commission Joint Research Centre’s open Tropical Moist Forest (JRC TMF) Annual Change Collection v1.2025.
 
 ## Source brief
 - Primary brief: [`docs/research guide.md`](docs/research%20guide.md) (copied from `habitat conservation/research guide.md`)
-- The guide defines scope, objectives, required rigor, and the prescribed workflow. Treat it as the authoritative project instruction.
-- Current stage brief: [`docs/next task 2.md`](docs/next%20task%202.md)
+- The guide sets the overall conservation objective. The [research decision log](docs/research_decision_log.md#d20--adopt-jrc-tmf-for-the-immediate-landscape-assessment) records the change in analytical approach; the [JRC assessment report](docs/jrc_landscape_analysis_report.md) documents the current method and results.
 
-## Current status (27 November 2026)
-**Stage 3 assessed — DO NOT PROCEED YET with classification.**
+## Current status (28 November 2026)
+**The open-data assessment is complete.** The official TMF endpoints reproduce the preliminary percentages: the area share mapped as undisturbed TMF declined from **86.60% to 83.78%**, while the degraded TMF share rose from **7.75% to 9.92%** on 1,466,111 common valid cells. The forest definitions and raster settings affect the measured patch structure. TMF does not confirm gorilla habitat or movement.
 
-- **Working study area:** four provisional conservation areas and the 1,302.0 km² analytical envelope. See the map and the [boundary report](docs/study_area_and_boundary_report.md).
-- **Sentinel-2 readiness:** the reflectance pilot demonstrated usable observations in selected windows. Dry-season coverage by year, remaining cloud/shadow effects, and the Afi seam need further checks. See the [readiness report](docs/classification_readiness_report.md), [reflectance preview](outputs/figures/fig2_example_reflectance_composite_20261127.png), and [observation coverage](outputs/figures/fig4_valid_observation_coverage_20261127.png).
-- **Reference-data gate:** no independent date-matched labels are available. The provisional endpoint to test is woody cover, with a matched 2020 and 2024 comparison prioritized. See the [reference assessment](docs/reference_data_assessment.md) and [classification recommendation](docs/classification_method_recommendation.md).
+- [Forest-condition maps](outputs/tmf_v1_2025/forest_condition_2020_2024.png) and [annual results by area](outputs/tmf_v1_2025/annual_forest_condition.csv)
+- [Disturbance and regrowth maps](outputs/tmf_v1_2025/disturbance_and_regrowth.png), [mapped transition areas](outputs/tmf_v1_2025/interval_unique_change.csv) and [disturbance concentration grid](outputs/tmf_v1_2025/disturbance_concentration.csv)
+- [Continuous forest maps](outputs/tmf_v1_2025/continuous_forest_patches.png), [patch metrics](outputs/tmf_v1_2025/patch_metrics.csv) and [shared-patch tests between conservation areas](outputs/tmf_v1_2025/continuous_forest_between_sites.csv)
+- [Methods, literature and limits](docs/jrc_landscape_analysis_report.md) and [source and run manifest](outputs/tmf_v1_2025/run_manifest.json)
 
 ## Map
 ![Working boundaries and analytical envelope](outputs/maps/working_boundaries_and_envelope.png)
@@ -28,7 +28,7 @@ Aligned with the guide (Section 15):
 - `notebooks/` — ordered analytical notebooks
 - `src/cross_river_gorilla/` — reusable Python modules
 - `tests/` — tests/validation checks
-- `outputs/{maps,pilot,figures,tables,reports}/` — generated products
+- `outputs/tmf_v1_2025/` — JRC maps, tables, patch inventory and run manifest; `outputs/{maps,pilot,figures,tables,reports}/` — earlier-stage products
 - `manuscript/` — manuscript and supplementary materials
 
 ## Environment
@@ -44,9 +44,30 @@ py -3.10 -m venv .venv
 
 You can select this `.venv` interpreter in VS Code/Jupyter. The offline unit tests run without imagery. Full pilot replay requires local inputs, including the catalogue, boundary files and historical manifests described in the [readiness report](docs/classification_readiness_report.md#5-technical-integrity-findings-from-this-workspace-copy). Published figures can be viewed without those inputs.
 
+## Reproduce the JRC analysis
+
+From the workspace root with the shared Python 3.10 `.venv`:
+
+```powershell
+$project = 'flood cross river\habitat conservation\cross-river-gorilla-forest-connectivity'
+& .\.venv\Scripts\python.exe -B "$project\notebooks\07_download_tmf.py" 2020 2021 2022 2024
+& .\.venv\Scripts\python.exe -B "$project\notebooks\07_download_tmf.py" --mirror 2020 2023 2024
+```
+
+Scan the downloaded inputs with Microsoft Defender before running the analysis. The 2023 direct transfer timed out; the completed run uses the same-release Epoch copy for that intermediate year and checks the official endpoints against the Epoch copies. The [completed run manifest](outputs/tmf_v1_2025/run_manifest.json) records the exact URLs and byte hashes for later source checks.
+
+```powershell
+$mirror = "$project\data\raw\jrc_tmf\v1_2025\N10_E0"
+& .\.venv\Scripts\python.exe -B "$project\notebooks\08_jrc_landscape_analysis.py" --verify-mirror $mirror --intermediate-mirror $mirror
+```
+
+The script uses the retained 25 November 2026 analytical envelope and the recovered 28 November 2026 WDPCA source polygons in `data/external/boundaries/`. A fresh checkout does not ship these geometries. Regenerate them with `notebooks/01_build_working_boundaries.py` using the adopted [boundary method](docs/study_area_and_boundary_report.md), scan newly downloaded inputs, then pass the local paths with `--envelope` and `--sites`. Compare the resulting extent, site areas and centre counts with the [run manifest](outputs/tmf_v1_2025/run_manifest.json); use the archived inputs for exact replay if boundaries change. `--output` selects a different output directory. If all five direct JRC inputs are available, `--intermediate-mirror` can be omitted.
+
+Map and data attribution: **Source: EC JRC**, TMF v1.2025, [Vancutsem et al. (2021)](https://doi.org/10.1126/sciadv.abe1603). Working site outlines: UNEP-WCMC / IUCN.
+
 ## Credentials and data
 - Copy `.env.example` to `.env` locally if needed and keep secrets out of Git.
-- The documented Sentinel-2 pilot used Planetary Computer signed URLs for pixel access (decision D4).
+- The JRC downloads do not require credentials. The earlier Sentinel-2 readiness and reference-data work remains documented separately.
 - Record dataset provenance, versions, licences, and access methods in `docs/data_inventory.csv`, `docs/boundary_source_register.csv` and `docs/data_feasibility_report.md`.
 - Do not commit large satellite imagery, bulky derived rasters, or WDPCA geometry; preserve reproducible acquisition/processing records instead.
 
@@ -69,3 +90,7 @@ Stage 3:
 - `docs/classification_readiness_report.md` — pilot evidence, limitations and software checks
 - `docs/reference_data_assessment.md` — reference sources and validation design
 - `docs/classification_method_recommendation.md` — candidate method and readiness decision
+
+Subsequent stages:
+- `docs/high_resolution_reference_imagery_audit.md` — reference imagery access findings and preliminary open-data comparison
+- `docs/jrc_landscape_analysis_report.md` — verification, annual condition, disturbance, patch and structural continuity assessment

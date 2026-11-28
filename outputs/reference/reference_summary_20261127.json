@@ -1,0 +1,120 @@
+{
+  "date": "20261127",
+  "accessed_utc": "2026-11-27T21:01:07.445756+00:00",
+  "script": "notebooks/04_reference_data_check.py",
+  "script_sha256": "f5821be05eb0774a1c26facfcbdddceb2d18dead0bccf95883ec810ce60c862c",
+  "reference_module_sha256": "3fb18cf88d909c9f2304f1d6bfec93dd96419ef8090522397276db1090fe6f82",
+  "inputs": {
+    "summary_sha256": "44df4c250f21972c10ef91f1cf3a21eaad24b44c1b74eecf9c206bd9aa5e344c",
+    "reflectance_date": "20261127",
+    "retained_preview": false,
+    "npz": "composite_crops_20261127.npz",
+    "npz_sha256": "c3b92485bf17427d7066a8866b815763e8918f23abad650820d38be84826d6ab",
+    "envelope_sha256": "2e197c0d87838ccef3af93b1fca8bda472d77b705074a438e9080362f555c841"
+  },
+  "statistics_sha256": "62b5dbb68599951701ccc57964a58a5a445969482059d2ff67153f5f80b3da7f",
+  "sources": [
+    {
+      "url": "https://esa-worldcover.s3.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N06E006_Map.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "nodata": 0.0,
+      "windows_read": [
+        "afi_complex"
+      ]
+    },
+    {
+      "url": "https://esa-worldcover.s3.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N06E009_Map.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "nodata": 0.0,
+      "windows_read": [
+        "okwangwo",
+        "matrix_east"
+      ]
+    },
+    {
+      "url": "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "nodata": 0.0,
+      "windows_read": [
+        "afi_complex"
+      ]
+    },
+    {
+      "url": "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E009_Map.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "nodata": 0.0,
+      "windows_read": [
+        "okwangwo",
+        "matrix_east"
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_datamask_10N_000E.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        0.00025,
+        0.00025
+      ],
+      "nodata": null,
+      "windows_read": [
+        "afi_complex",
+        "okwangwo",
+        "matrix_east"
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_10N_000E.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        0.00025,
+        0.00025
+      ],
+      "nodata": null,
+      "windows_read": [
+        "afi_complex",
+        "okwangwo",
+        "matrix_east"
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_10N_000E.tif",
+      "crs": "EPSG:4326",
+      "native_spacing": [
+        0.00025,
+        0.00025
+      ],
+      "nodata": null,
+      "windows_read": [
+        "afi_complex",
+        "okwangwo",
+        "matrix_east"
+      ]
+    }
+  ],
+  "independent_date_matched_reference_labels": 0,
+  "jrc_access": [],
+  "esri_export": {
+    "export_ok": false,
+    "attempted": false
+  },
+  "figures": [
+    "stage3_20261127/fig5_reference_data_comparison.png"
+  ],
+  "scope": "Three purposive product window reads, no independent label, change estimate or map accuracy."
+}

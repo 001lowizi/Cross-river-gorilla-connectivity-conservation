@@ -147,3 +147,40 @@ Recorded so these are not silently assumed:
 - **Replay status:** the original per-product catalogue, run and reference manifests, and most paired crops are absent from this copy. Use those original files or a separately dated bounded experiment to complete provenance validation. Reconstructed files have their own source hashes.
 - **Scientific interpretation:** Dec–Feb remains the preferred candidate by per-date yield; Nov–Feb retained more observations in the saved Okwangwo comparisons. The Afi footprint repair adds usable observations; the brightness step near the former raster edge still warrants cloud and radiometric checks. Catalogue availability across five years supports testing annual feasibility; annual usable coverage and independent validation remain open.
 - **Status:** retain the provisional **woody-cover** endpoint and **DO NOT PROCEED YET** decision in D13. Acquire date-matched independent labels and complete reproducible QC before a small labelled pilot.
+
+## D16 — Refresh missing evidence from original data providers
+
+- **Date:** 27 November 2026.
+- **Previous repository:** the old GitHub repository still has one Stage-2 commit and no other branches, tags, releases or workflow artifacts containing the missing Stage-3 evidence.
+- **Catalogue:** a fresh Copernicus CDSE query returned **1,465 product records, 359 dates and 1,436 tile/date pairs**. The dates match the archived inventory exactly, and the original selection rule yields the same 40 dates. One fewer duplicate product record remains in the fresh query, so the refreshed catalogue has its own checksum and retrieval record.
+- **Reference evidence:** new WorldCover 2020/2021 and Hansen v1.12 windows for Afi Complex, Okwangwo and Matrix East provide documented product context. The separate source manifest, 23 statistics rows and Figure 5 record native versus display support and are tied to the retained reflectance preview. Hansen supplies an independent-sensor comparison; the project still has **zero independent date-matched labels**.
+- **Scope:** the new ten-date Sentinel-2 repeat is separately dated and uses one observation date per month; the archived 40-date run and its missing manifests remain historical. The source suite passes 32 tests. The classification decision remains **DO NOT PROCEED YET**.
+
+## D17 — Retry the missing Sentinel-2 windows and check independent endpoint imagery
+
+- **Date:** 27 November 2026.
+- **Sentinel-2:** the prior repeat assembled 48 of 70 window/date records; the three remaining late-season base dates and all ten northern Afi reads require recovery. Subsequent public catalogue lookups confirmed the missing tiles and dates. Retry the same sampled acquisitions with bounded metadata retries and preserve the successful base crop files. Keep any unresolved read failures in the run records.
+- **Reference:** 18 dated Wayback metadata records (six pilot points across three releases at zoom 17) have actual captures in 2006–2016; none matches either Jan–Feb endpoint. A further 30 zoom-19 requests yielded 11 empty results and 19 connection failures. See `docs/reference_data_assessment.md` §1.6a and `outputs/reference/esri_wayback_capture_date_probe_20261127.csv`.
+- **Decision:** check historical coverage and usage terms through approved Planet research access or obtain dated, shareable partner observations. There are still zero independent endpoint labels in the project. Keep classification paused.
+
+## D18 — Rebuild the partial repeat from recovered crops
+
+- **Evidence:** the timed-out retry saved 12 new recovery crops. Their array checksums matched. Reassembling the pilot from its caches yielded **57 of 70 readable window/date records**, compared with 48 before recovery. Offline checks reproduced the 57 records, 38 period/window composites, and all three preview medians. Microsoft Defender recorded no detections for the recovery cache.
+- **Acquisition change:** group recovery windows from the same acquisition date so they share the product metadata and open rasters. A failed shared source request can be retried in a later pass, rather than once per window in the same pass. Preserve successful crops and retain failure histories. All 34 source tests passed.
+- **Status:** a bounded grouped retry was started for the remaining reads. The locally verified 57-record build is partial; it is not the completed ten-date pilot or evidence of independent reference validation.
+
+## D19 — Ten-date reflectance repeat complete
+
+- **Date:** 27 November 2026.
+- **Outcome:** grouped retry recovered all 38 failed-base crop attempts and the 10 northern Afi windows. The separately dated repeat finished with **70/70 readable window/date records** and **zero active read failures**. WorldCover and Hansen reference-product windows were also regenerated against the completed preview.
+- **Verification:** `outputs/reports/stage3_output_validation_20261127.json` records the offline checks of 70 window/date records, 42 period/window composites and three preview medians. Microsoft Defender scanned the recovery and northern-window caches. The original 40-date run has a separate provenance record.
+- **Decision:** the ten-date repeat passes the software and acquisition consistency checks. Independent, date-matched reference labels are still unavailable. The [Stage-4 imagery audit](high_resolution_reference_imagery_audit.md) evaluates access to sources for a labelling pilot.
+
+## D20 — Adopt JRC TMF for the immediate landscape assessment
+
+- **Date:** 28 November 2026.
+- **Decision:** follow the approved change in scope: use the official JRC TMF Annual Change Collection **v1.2025** to assess mapped forest condition, disturbance and structural continuity, retaining the adopted Nigerian envelope and conservation objective. Use 2020 and 2024 as structural endpoints; use the three intervening annual layers to distinguish trajectories that an endpoint comparison would miss. D13 remains the decision on training a new woody-cover classifier.
+- **Verification:** independently reproduced the preliminary unweighted percentages from the official endpoint downloads and matched them pixel for pixel with the Epoch mirror inside the envelope. Found **1,466,112** cell centres and **1,466,111** common valid cells after excluding one undefined value. Ellipsoidal area-weighting retained the rounded headlines: **86.60% → 83.78%** undisturbed and **7.75% → 9.92%** degraded. All six annual classes and the excluded code are documented.
+- **Boundaries:** retained D1/D1b/D2 and intersected each working polygon with the Nigerian envelope; Okwangwo reports the clipped northern park component, and the matrix is outside the union of the four sites. The original WDPCA geometry remains local.
+- **Method:** report fixed-support annual condition and explicitly defined annual transitions. Measure connected forest patches under strict, broad and regrowth-inclusive definitions, two grains, side-only and diagonal adjacency, and three minimum patch sizes. Use the broad native 30 m/four-neighbour/0.5 ha setting for the main structural comparison.
+- **Review and status:** **Proceed with the product-specific descriptive assessment.** Edge density increased and the largest patch’s share of valid area declined across tested settings, although all six site pairs still have mapped continuity in both endpoints. Local accuracy and ecological connectivity remain unmeasured. See the [methods and results report](jrc_landscape_analysis_report.md) and [run manifest](../outputs/tmf_v1_2025/run_manifest.json). Manuscript work was not started in this stage.

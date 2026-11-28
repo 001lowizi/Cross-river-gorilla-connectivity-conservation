@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import math
+from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit, urlunsplit
@@ -14,6 +15,7 @@ from urllib.parse import parse_qs, urlsplit, urlunsplit
 import numpy as np
 import rasterio
 import requests
+from rasterio.errors import RasterioIOError
 
 from .preprocessing import MASK_MODES, decode_reflectance, nearest_upsample, parse_radiometry, select_clear_tiles
 
@@ -117,6 +119,59 @@ def _unsigned_url(href: str) -> str:
     return urlsplit(href)._replace(query="", fragment="").geturl()
 
 
+def read_product_metadata(href: str, signer, fresh: bool = False) -> requests.Response:
+    """Read signed XML with one bounded retry after a connection interruption."""
+    try:
+        response = requests.get(signer(href, fresh=fresh), timeout=(12, 45))
+    except (requests.ConnectionError, requests.Timeout):
+        response = requests.get(signer(href, fresh=True), timeout=(12, 45))
+    response.raise_for_status()
+    return response
+
+
+class RecoveryTileReads:
+    """Share product metadata and open rasters across recovery windows on one date."""
+
+    def __init__(self, signer, env_options: dict):
+        self.signer = signer
+        self.env_options = env_options
+        self.stack = ExitStack()
+        self.items = {}
+        self.xml = {}
+        self.rasters = {}
+
+    def __enter__(self):
+        self.stack.enter_context(rasterio.Env(**self.env_options))
+        return self
+
+    def __exit__(self, *exc):
+        self.stack.__exit__(*exc)
+
+    @staticmethod
+    def _once(cache: dict, key, acquire):
+        if key not in cache:
+            try:
+                cache[key] = acquire()
+            except (requests.RequestException, RasterioIOError) as exc:
+                # Another window cannot fix a failed shared source open. A later
+                # recovery pass starts a new session and can retry the source.
+                cache[key] = exc.with_traceback(None)
+        value = cache[key]
+        if isinstance(value, Exception):
+            raise value.with_traceback(None)
+        return value
+
+    def item(self, resolve_item, date: str, tile: str):
+        return self._once(self.items, (date, tile), lambda: resolve_item(date, tile))
+
+    def metadata(self, href: str, fresh: bool):
+        return self._once(self.xml, href, lambda: read_product_metadata(href, self.signer, fresh=fresh))
+
+    def raster(self, href: str):
+        return self._once(self.rasters, href,
+                          lambda: self.stack.enter_context(rasterio.open(self.signer(href))))
+
+
 def _read_cached_supplement(array_path: Path, meta: dict, bands: list[str], inside: np.ndarray) -> dict:
     payload = array_path.read_bytes()
     if hashlib.sha256(payload).hexdigest() != meta["array_sha256"]:
@@ -131,7 +186,7 @@ def _read_cached_supplement(array_path: Path, meta: dict, bands: list[str], insi
 
 def supplemental_record(date: str, tile: str, aoi: str, bounds, inside: np.ndarray, settings: dict,
                         cache_dir: Path, resolve_item, signer, read_crop, env_options: dict,
-                        retry_failed: bool = False):
+                        retry_failed: bool = False, tile_reads: RecoveryTileReads | None = None):
     """Read one aligned, QA-masked window or resume its independent crop cache."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     stem = cache_dir / f"{date}_{aoi}_{tile}"
@@ -164,14 +219,14 @@ def supplemental_record(date: str, tile: str, aoi: str, bounds, inside: np.ndarr
         record = None
         stage = "stac_lookup"
         try:
-            item = resolve_item(date, tile)
+            item = tile_reads.item(resolve_item, date, tile) if tile_reads is not None else resolve_item(date, tile)
             if item is None:
                 raise ValueError("No matching Planetary Computer item was resolved")
             props, assets = item["properties"], item["assets"]
             stage = "product_metadata"
             xml_href = assets["product-metadata"]["href"]
-            response = requests.get(signer(xml_href, fresh=retry_failed), timeout=60)
-            response.raise_for_status()
+            response = (tile_reads.metadata(xml_href, fresh=bool(history)) if tile_reads is not None
+                        else read_product_metadata(xml_href, signer, fresh=bool(history)))
             radiometry = parse_radiometry(response.text, bands, props["s2:processing_baseline"])
 
             res = settings["grid_resolution_m"]
@@ -190,7 +245,12 @@ def supplemental_record(date: str, tile: str, aoi: str, bounds, inside: np.ndarr
                 native_res = res * (2 if coarse else 1)
                 href = assets[asset]["href"]
                 hrefs[asset] = _unsigned_url(href)
-                with rasterio.Env(**env_options), rasterio.open(signer(href)) as src:
+                with ExitStack() as resources:
+                    if tile_reads is None:
+                        resources.enter_context(rasterio.Env(**env_options))
+                        src = resources.enter_context(rasterio.open(signer(href)))
+                    else:
+                        src = tile_reads.raster(href)
                     if str(src.crs) != crs or src.res != (native_res, native_res) or src.nodata not in (None, 0):
                         raise ValueError("Supplement asset has unexpected CRS, resolution or nodata")
                     headers[asset] = {"bounds": list(src.bounds), "transform": list(src.transform),
@@ -247,13 +307,16 @@ def supplemental_record(date: str, tile: str, aoi: str, bounds, inside: np.ndarr
 
 def complete_same_date_records(data: dict, stats_rows: list[dict], dates: list[str], settings: dict,
                                bounds: dict, inside_masks: dict, base_footprints: dict, cache_dir: Path,
-                               resolve_item, signer, read_crop, env_options: dict, retry_failed: bool = False) -> dict:
+                               resolve_item, signer, read_crop, env_options: dict, retry_failed: bool = False,
+                               tile_reads: RecoveryTileReads | None = None) -> dict:
     """Fill same-date holes, update the QC rows, and account for geometric gaps."""
     bands = settings["bands"]["reflectance_10m"] + settings["bands"]["reflectance_20m"]
     plan = settings["footprint_completion"]
     rows = {(row["aoi"], row["date"]): row for row in stats_rows}
     if len(rows) != len(stats_rows) or len(set(dates)) != len(dates):
         raise ValueError("Expected unique dates and one QC row per window/date")
+    if tile_reads is not None and len(dates) != 1:
+        raise ValueError("Shared recovery inputs are scoped to one acquisition date")
 
     output = {"sources": [], "failures": [], "records": [], "tile_bounds": {}}
     for aoi, tiles in plan["aoi_extra_tiles"].items():
@@ -274,7 +337,7 @@ def complete_same_date_records(data: dict, stats_rows: list[dict], dates: list[s
             for tile in tiles:
                 extra, meta, resumed = supplemental_record(date, tile, aoi, bounds[aoi], inside, settings, cache_dir,
                                                             resolve_item, signer, read_crop, env_options,
-                                                            retry_failed=retry_failed)
+                                                            retry_failed=retry_failed, tile_reads=tile_reads)
                 qc = {"aoi": aoi, "date": date, "tile": tile, "status": meta["status"], "resumed_cache": resumed,
                       "attempts_recorded": len(meta.get("attempt_history", [])) or 1,
                       "base_omitted_footprint_cells_inside": int(omitted.sum()),

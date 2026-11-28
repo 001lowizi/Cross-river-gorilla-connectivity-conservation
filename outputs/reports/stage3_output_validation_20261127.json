@@ -1,0 +1,47 @@
+{
+  "checked_utc": "2026-11-27T21:01:48.005956+00:00",
+  "evidence_suffix": "20261127",
+  "status": "passed",
+  "purpose": "Offline software/output consistency, NOT scientific classification accuracy",
+  "unique_selected_dates": 10,
+  "purposive_windows": 7,
+  "aoi_date_records": 70,
+  "readable_aoi_date_records": 70,
+  "distinct_sentinel_tile_date_products_read": 30,
+  "active_read_failures": 0,
+  "independent_date_matched_reference_labels": 0,
+  "preview_files": [
+    {
+      "file": "preview_afi_complex_late_dry_season_20261127.tif",
+      "bytes": 4460904,
+      "sha256": "1e7f5d89bb3db68d7f85b3683a9ebc188d1fe4408abbaa67fd70fa96f0465fba"
+    },
+    {
+      "file": "preview_okwangwo_late_dry_season_20261127.tif",
+      "bytes": 4400069,
+      "sha256": "47f9e86a4e0772c3cdf4692d13b35b1c062b2221aefea757acd8b04ab1eb2193"
+    },
+    {
+      "file": "preview_matrix_east_late_dry_season_20261127.tif",
+      "bytes": 1666347,
+      "sha256": "d92cca75aa020cc449c2480dcbb52d5623837d2ff717bdba5caf1715131baaf2"
+    }
+  ],
+  "checks": [
+    "current script/config/module/catalogue hashes",
+    "unique AOI/date accounting",
+    "same-date observation counts and sensitivity subsets",
+    "geometric versus rejected-pixel completion totals",
+    "unsigned source URLs and recorded XML radiometry",
+    "GeoTIFF/NPZ preview equality",
+    "native versus display class denominators",
+    "reference-input checksums",
+    "header-only JRC access and local-only Esri imagery",
+    "QC figure existence"
+  ],
+  "local_cache_checks": {
+    "same_date_records_checked": 70,
+    "period_window_composites_checked": 42,
+    "preview_medians_recomputed": 3
+  }
+}

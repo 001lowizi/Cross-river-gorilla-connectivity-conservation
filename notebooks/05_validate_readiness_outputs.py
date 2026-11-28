@@ -247,7 +247,13 @@ def main(suffix=None, local_caches=False):
     summary = read_json(summary_path)
     run = read_json(comp_dir / f"compositing_run_config_{suffix}.json")
     cfg = yaml.safe_load((PROJECT / "config/project_config.yaml").read_text(encoding="utf-8"))
-    require(summary["settings"] == run["settings"] == cfg["stage3_readiness"], "Run/settings mismatch")
+    expected_settings = cfg["stage3_readiness"]
+    override = run.get("dates_per_month_override")
+    if override is not None:
+        require(type(override) is int and 1 <= override <= expected_settings["date_sampling"]["max_dates_per_month"],
+                "Run exceeds the configured monthly sampling cap")
+        expected_settings["date_sampling"]["max_dates_per_month"] = override
+    require(summary["settings"] == run["settings"] == expected_settings, "Run/settings mismatch")
     require(run["script_sha256"] == sha256(PROJECT / summary["script"]), "Reflectance script changed since evidence was produced")
     require(run["preprocessing_sha256"] == sha256(PROJECT / "src/cross_river_gorilla/preprocessing.py"), "Preprocessing hash mismatch")
     require(run["completion_helper_sha256"] == sha256(PROJECT / "src/cross_river_gorilla/pilot_completion.py"), "Completion-helper hash mismatch")
@@ -290,7 +296,10 @@ def main(suffix=None, local_caches=False):
     require(reference["inputs"]["summary_sha256"] == sha256(summary_path), "Reference used a different reflectance summary")
     require(reference["inputs"]["npz_sha256"] == sha256(comp_dir / reference["inputs"]["npz"]), "Reference preview checksum mismatch")
     require(reference["independent_date_matched_reference_labels"] == 0, "Unexpected reference-label/accuracy claim")
-    native_stats = pd.read_csv(ref_dir / f"reference_window_stats_{suffix}.csv")
+    native_path = ref_dir / f"reference_window_stats_{suffix}.csv"
+    if "statistics_sha256" in reference:
+        require(reference["statistics_sha256"] == sha256(native_path), "Reference statistics checksum mismatch")
+    native_stats = pd.read_csv(native_path)
     for _, group in native_stats[native_stats["statistic"] == "class_fraction"].groupby(["aoi", "source"]):
         for grain in ("native", "display_10m"):
             require(group[grain + "_denominator"].nunique() == 1, "Inconsistent class denominator")

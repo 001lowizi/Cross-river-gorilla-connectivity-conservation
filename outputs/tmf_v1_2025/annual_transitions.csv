@@ -1,0 +1,145 @@
+area,from_year,to_year,event_code,event,cells,event_ha
+Full envelope,2020,2021,0,Same annual class,1454123,129236.92647424
+Full envelope,2020,2021,1,Degradation (1 to 2),8501,755.53365356
+Full envelope,2020,2021,2,"Deforestation (1, 2 or 4 to 3)",2003,178.00889512
+Full envelope,2020,2021,3,Post-deforestation regrowth (3 to 4),1053,93.57996650
+Full envelope,2020,2021,4,Other land cover to regrowth (6 to 4),426,37.85668426
+Full envelope,2020,2021,5,Other class transition,5,0.44436218
+Full envelope,2021,2022,0,Same annual class,1456246,129425.60132710
+Full envelope,2021,2022,1,Degradation (1 to 2),5229,464.74310835
+Full envelope,2021,2022,2,"Deforestation (1, 2 or 4 to 3)",1389,123.44791212
+Full envelope,2021,2022,3,Post-deforestation regrowth (3 to 4),2479,220.30876999
+Full envelope,2021,2022,4,Other land cover to regrowth (6 to 4),766,68.07119284
+Full envelope,2021,2022,5,Other class transition,2,0.17772547
+Full envelope,2022,2023,0,Same annual class,1457076,129499.38940689
+Full envelope,2022,2023,1,Degradation (1 to 2),6389,567.80476726
+Full envelope,2022,2023,2,"Deforestation (1, 2 or 4 to 3)",1857,165.03817747
+Full envelope,2022,2023,3,Post-deforestation regrowth (3 to 4),560,49.76782335
+Full envelope,2022,2023,4,Other land cover to regrowth (6 to 4),228,20.26097389
+Full envelope,2022,2023,5,Other class transition,1,0.08888702
+Full envelope,2023,2024,0,Same annual class,1448349,128723.76926036
+Full envelope,2023,2024,1,Degradation (1 to 2),13408,1191.60713598
+Full envelope,2023,2024,2,"Deforestation (1, 2 or 4 to 3)",4353,386.88477686
+Full envelope,2023,2024,3,Post-deforestation regrowth (3 to 4),0,0.00000000
+Full envelope,2023,2024,4,Other land cover to regrowth (6 to 4),0,0.00000000
+Full envelope,2023,2024,5,Other class transition,1,0.08886269
+Afi Mountain,2020,2021,0,Same annual class,115731,10284.40277170
+Afi Mountain,2020,2021,1,Degradation (1 to 2),617,54.83042240
+Afi Mountain,2020,2021,2,"Deforestation (1, 2 or 4 to 3)",151,13.41876212
+Afi Mountain,2020,2021,3,Post-deforestation regrowth (3 to 4),374,33.23582782
+Afi Mountain,2020,2021,4,Other land cover to regrowth (6 to 4),121,10.75262378
+Afi Mountain,2020,2021,5,Other class transition,3,0.26658766
+Afi Mountain,2021,2022,0,Same annual class,115841,10294.17929840
+Afi Mountain,2021,2022,1,Degradation (1 to 2),221,19.63914447
+Afi Mountain,2021,2022,2,"Deforestation (1, 2 or 4 to 3)",88,7.82038919
+Afi Mountain,2021,2022,3,Post-deforestation regrowth (3 to 4),594,52.78583201
+Afi Mountain,2021,2022,4,Other land cover to regrowth (6 to 4),251,22.30460596
+Afi Mountain,2021,2022,5,Other class transition,2,0.17772547
+Afi Mountain,2022,2023,0,Same annual class,116377,10341.81025828
+Afi Mountain,2022,2023,1,Degradation (1 to 2),343,30.48097776
+Afi Mountain,2022,2023,2,"Deforestation (1, 2 or 4 to 3)",60,5.33193313
+Afi Mountain,2022,2023,3,Post-deforestation regrowth (3 to 4),146,12.97439695
+Afi Mountain,2022,2023,4,Other land cover to regrowth (6 to 4),71,6.30942937
+Afi Mountain,2022,2023,5,Other class transition,0,0.00000000
+Afi Mountain,2023,2024,0,Same annual class,114990,10218.55703735
+Afi Mountain,2023,2024,1,Degradation (1 to 2),1780,158.17786132
+Afi Mountain,2023,2024,2,"Deforestation (1, 2 or 4 to 3)",226,20.08323414
+Afi Mountain,2023,2024,3,Post-deforestation regrowth (3 to 4),0,0.00000000
+Afi Mountain,2023,2024,4,Other land cover to regrowth (6 to 4),0,0.00000000
+Afi Mountain,2023,2024,5,Other class transition,1,0.08886269
+Afi River,2020,2021,0,Same annual class,344283,30601.08149562
+Afi River,2020,2021,1,Degradation (1 to 2),3880,344.85711426
+Afi River,2020,2021,2,"Deforestation (1, 2 or 4 to 3)",546,48.52522828
+Afi River,2020,2021,3,Post-deforestation regrowth (3 to 4),187,16.62033094
+Afi River,2020,2021,4,Other land cover to regrowth (6 to 4),41,3.64350972
+Afi River,2020,2021,5,Other class transition,0,0.00000000
+Afi River,2021,2022,0,Same annual class,344457,30616.53495489
+Afi River,2021,2022,1,Degradation (1 to 2),2902,257.94639284
+Afi River,2021,2022,2,"Deforestation (1, 2 or 4 to 3)",630,55.99477100
+Afi River,2021,2022,3,Post-deforestation regrowth (3 to 4),798,70.92168616
+Afi River,2021,2022,4,Other land cover to regrowth (6 to 4),150,13.32987392
+Afi River,2021,2022,5,Other class transition,0,0.00000000
+Afi River,2022,2023,0,Same annual class,346338,30783.73245707
+Afi River,2022,2023,1,Degradation (1 to 2),1826,162.29256091
+Afi River,2022,2023,2,"Deforestation (1, 2 or 4 to 3)",612,54.39276672
+Afi River,2022,2023,3,Post-deforestation regrowth (3 to 4),150,13.33223778
+Afi River,2022,2023,4,Other land cover to regrowth (6 to 4),11,0.97765634
+Afi River,2022,2023,5,Other class transition,0,0.00000000
+Afi River,2023,2024,0,Same annual class,341876,30387.14308080
+Afi River,2023,2024,1,Degradation (1 to 2),4685,416.39841389
+Afi River,2023,2024,2,"Deforestation (1, 2 or 4 to 3)",2376,211.18618414
+Afi River,2023,2024,3,Post-deforestation regrowth (3 to 4),0,0.00000000
+Afi River,2023,2024,4,Other land cover to regrowth (6 to 4),0,0.00000000
+Afi River,2023,2024,5,Other class transition,0,0.00000000
+Mbe Mountains,2020,2021,0,Same annual class,96326,8561.30918260
+Mbe Mountains,2020,2021,1,Degradation (1 to 2),417,37.06089171
+Mbe Mountains,2020,2021,2,"Deforestation (1, 2 or 4 to 3)",60,5.33234633
+Mbe Mountains,2020,2021,3,Post-deforestation regrowth (3 to 4),6,0.53325348
+Mbe Mountains,2020,2021,4,Other land cover to regrowth (6 to 4),2,0.17776200
+Mbe Mountains,2020,2021,5,Other class transition,0,0.00000000
+Mbe Mountains,2021,2022,0,Same annual class,96523,8578.81766937
+Mbe Mountains,2021,2022,1,Degradation (1 to 2),214,19.01918681
+Mbe Mountains,2021,2022,2,"Deforestation (1, 2 or 4 to 3)",26,2.31068310
+Mbe Mountains,2021,2022,3,Post-deforestation regrowth (3 to 4),41,3.64373655
+Mbe Mountains,2021,2022,4,Other land cover to regrowth (6 to 4),7,0.62216029
+Mbe Mountains,2021,2022,5,Other class transition,0,0.00000000
+Mbe Mountains,2022,2023,0,Same annual class,96283,8557.48867138
+Mbe Mountains,2022,2023,1,Degradation (1 to 2),475,42.21455773
+Mbe Mountains,2022,2023,2,"Deforestation (1, 2 or 4 to 3)",46,4.08806171
+Mbe Mountains,2022,2023,3,Post-deforestation regrowth (3 to 4),4,0.35550501
+Mbe Mountains,2022,2023,4,Other land cover to regrowth (6 to 4),3,0.26664030
+Mbe Mountains,2022,2023,5,Other class transition,0,0.00000000
+Mbe Mountains,2023,2024,0,Same annual class,95973,8529.93766699
+Mbe Mountains,2023,2024,1,Degradation (1 to 2),718,63.81109072
+Mbe Mountains,2023,2024,2,"Deforestation (1, 2 or 4 to 3)",120,10.66467842
+Mbe Mountains,2023,2024,3,Post-deforestation regrowth (3 to 4),0,0.00000000
+Mbe Mountains,2023,2024,4,Other land cover to regrowth (6 to 4),0,0.00000000
+Mbe Mountains,2023,2024,5,Other class transition,0,0.00000000
+Okwangwo,2020,2021,0,Same annual class,658697,58541.87251867
+Okwangwo,2020,2021,1,Degradation (1 to 2),740,65.76258075
+Okwangwo,2020,2021,2,"Deforestation (1, 2 or 4 to 3)",170,15.10714725
+Okwangwo,2020,2021,3,Post-deforestation regrowth (3 to 4),124,11.01841441
+Okwangwo,2020,2021,4,Other land cover to regrowth (6 to 4),95,8.44100310
+Okwangwo,2020,2021,5,Other class transition,2,0.17777452
+Okwangwo,2021,2022,0,Same annual class,658486,58523.12673001
+Okwangwo,2021,2022,1,Degradation (1 to 2),913,81.13039626
+Okwangwo,2021,2022,2,"Deforestation (1, 2 or 4 to 3)",138,12.26407175
+Okwangwo,2021,2022,3,Post-deforestation regrowth (3 to 4),190,16.88367448
+Okwangwo,2021,2022,4,Other land cover to regrowth (6 to 4),101,8.97456620
+Okwangwo,2021,2022,5,Other class transition,0,0.00000000
+Okwangwo,2022,2023,0,Same annual class,658058,58485.08866338
+Okwangwo,2022,2023,1,Degradation (1 to 2),1332,118.36771579
+Okwangwo,2022,2023,2,"Deforestation (1, 2 or 4 to 3)",264,23.46217879
+Okwangwo,2022,2023,3,Post-deforestation regrowth (3 to 4),97,8.61922506
+Okwangwo,2022,2023,4,Other land cover to regrowth (6 to 4),76,6.75276867
+Okwangwo,2022,2023,5,Other class transition,1,0.08888702
+Okwangwo,2023,2024,0,Same annual class,657745,58457.26778702
+Okwangwo,2023,2024,1,Degradation (1 to 2),1703,151.34077114
+Okwangwo,2023,2024,2,"Deforestation (1, 2 or 4 to 3)",380,33.77088055
+Okwangwo,2023,2024,3,Post-deforestation regrowth (3 to 4),0,0.00000000
+Okwangwo,2023,2024,4,Other land cover to regrowth (6 to 4),0,0.00000000
+Okwangwo,2023,2024,5,Other class transition,0,0.00000000
+Intervening matrix,2020,2021,0,Same annual class,239086,21248.26050550
+Intervening matrix,2020,2021,1,Degradation (1 to 2),2847,253.02264443
+Intervening matrix,2020,2021,2,"Deforestation (1, 2 or 4 to 3)",1076,95.62541113
+Intervening matrix,2020,2021,3,Post-deforestation regrowth (3 to 4),362,32.17213984
+Intervening matrix,2020,2021,4,Other land cover to regrowth (6 to 4),167,14.84178567
+Intervening matrix,2020,2021,5,Other class transition,0,0.00000000
+Intervening matrix,2021,2022,0,Same annual class,240939,21412.94267428
+Intervening matrix,2021,2022,1,Degradation (1 to 2),979,87.00798797
+Intervening matrix,2021,2022,2,"Deforestation (1, 2 or 4 to 3)",507,45.05799707
+Intervening matrix,2021,2022,3,Post-deforestation regrowth (3 to 4),856,76.07384078
+Intervening matrix,2021,2022,4,Other land cover to regrowth (6 to 4),257,22.83998647
+Intervening matrix,2021,2022,5,Other class transition,0,0.00000000
+Intervening matrix,2022,2023,0,Same annual class,240020,21331.26935662
+Intervening matrix,2022,2023,1,Degradation (1 to 2),2413,214.44895507
+Intervening matrix,2022,2023,2,"Deforestation (1, 2 or 4 to 3)",875,77.76323712
+Intervening matrix,2022,2023,3,Post-deforestation regrowth (3 to 4),163,14.48645854
+Intervening matrix,2022,2023,4,Other land cover to regrowth (6 to 4),67,5.95447922
+Intervening matrix,2022,2023,5,Other class transition,0,0.00000000
+Intervening matrix,2023,2024,0,Same annual class,237765,21130.86368804
+Intervening matrix,2023,2024,1,Degradation (1 to 2),4522,401.87899891
+Intervening matrix,2023,2024,2,"Deforestation (1, 2 or 4 to 3)",1251,111.17979961
+Intervening matrix,2023,2024,3,Post-deforestation regrowth (3 to 4),0,0.00000000
+Intervening matrix,2023,2024,4,Other land cover to regrowth (6 to 4),0,0.00000000
+Intervening matrix,2023,2024,5,Other class transition,0,0.00000000

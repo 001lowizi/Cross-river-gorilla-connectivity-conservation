@@ -3,13 +3,14 @@
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import numpy as np
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cross_river_gorilla.pilot_completion import (
-    complete_same_date_records, merge_primary_fallback, temporal_support,
+    RecoveryTileReads, complete_same_date_records, merge_primary_fallback, temporal_support,
 )
 
 
@@ -23,6 +24,27 @@ def record(value, primary, strict, buffered):
 
 
 class ReadinessCompletionTests(unittest.TestCase):
+    def test_recovery_reuses_and_closes_shared_source(self):
+        source = MagicMock()
+        dataset = source.__enter__.return_value
+        href = "https://example.invalid/tile/B02.tif"
+        with patch("cross_river_gorilla.pilot_completion.rasterio.open", return_value=source) as acquire:
+            with RecoveryTileReads(lambda url: url, {}) as reads:
+                self.assertIs(reads.raster(href), dataset)
+                self.assertIs(reads.raster(href), dataset)
+                acquire.assert_called_once_with(href)
+            source.__exit__.assert_called_once()
+
+    def test_recovery_does_not_repeat_failed_shared_metadata_request(self):
+        href = "https://example.invalid/tile/metadata.xml"
+        with patch("cross_river_gorilla.pilot_completion.read_product_metadata",
+                   side_effect=requests.ConnectionError) as acquire:
+            with RecoveryTileReads(lambda url: url, {}) as reads:
+                for _ in range(2):
+                    with self.assertRaises(requests.ConnectionError):
+                        reads.metadata(href, fresh=True)
+            self.assertEqual(acquire.call_count, 1)
+
     def test_fills_holes_not_duplicate_good_pixels(self):
         base = record(.1, [True, False], [True, False], [True, False])
         extra = record(.2, [True, True], [True, True], [True, True])
