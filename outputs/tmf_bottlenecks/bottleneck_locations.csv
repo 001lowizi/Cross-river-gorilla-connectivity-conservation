@@ -1,0 +1,39 @@
+year,forest_definition,area_a,area_b,section,section_type,limiting_width_cells,approx_limiting_width_m,section_length_cells,row,column,longitude,latitude,centre_tmf_code,degraded_cells_in_square,next_square_touches_envelope_edge
+2020,strict,Afi Mountain,Afi River,1,site contact,17,506.646692,2,315,603,9.010686,6.382036,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,1,between wider components,3,89.408240,5,687,607,9.011764,6.281784,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,2,between wider components,3,89.408240,6,686,615,9.013920,6.282054,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,3,between wider components,3,89.408240,16,655,740,9.047607,6.290408,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,4,between wider components,3,89.408240,4,642,756,9.051919,6.293911,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,5,between wider components,3,89.408240,11,619,780,9.058387,6.300110,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,6,between wider components,3,89.408240,7,602,779,9.058117,6.304691,1,0,False
+2020,strict,Afi Mountain,Mbe Mountains,7,between wider components,3,89.408240,10,556,824,9.070245,6.317088,1,0,False
+2020,strict,Afi Mountain,Okwangwo,1,between wider components,3,89.408240,5,687,607,9.011764,6.281784,1,0,False
+2020,strict,Afi Mountain,Okwangwo,2,between wider components,3,89.408240,6,686,615,9.013920,6.282054,1,0,False
+2020,strict,Afi Mountain,Okwangwo,3,between wider components,3,89.408240,16,655,740,9.047607,6.290408,1,0,False
+2020,strict,Afi Mountain,Okwangwo,4,between wider components,3,89.408240,4,642,756,9.051919,6.293911,1,0,False
+2020,strict,Afi Mountain,Okwangwo,5,between wider components,3,89.408240,11,619,780,9.058387,6.300110,1,0,False
+2020,strict,Afi Mountain,Okwangwo,6,between wider components,3,89.408240,7,602,779,9.058117,6.304691,1,0,False
+2020,strict,Afi Mountain,Okwangwo,7,between wider components,3,89.408240,16,555,826,9.070783,6.317357,1,0,False
+2020,strict,Afi River,Mbe Mountains,1,site contact,25,745.068664,3,931,697,9.036019,6.216027,1,0,False
+2020,strict,Afi River,Okwangwo,1,between wider components,13,387.435705,23,940,841,9.074826,6.213602,1,0,False
+2020,strict,Mbe Mountains,Okwangwo,1,site contact,105,3129.288389,1,902,956,9.105818,6.223843,1,0,False
+2020,broad,Afi Mountain,Afi River,1,site contact,31,923.885143,1,700,569,9.001523,6.278281,1,91,False
+2020,broad,Afi Mountain,Mbe Mountains,1,between wider components,15,447.041198,27,627,738,9.047068,6.297954,1,4,False
+2020,broad,Afi Mountain,Okwangwo,1,between wider components,15,447.041198,27,627,738,9.047068,6.297954,1,4,False
+2020,broad,Afi River,Mbe Mountains,1,site contact,55,1639.151061,1,943,703,9.037636,6.212793,1,48,False
+2020,broad,Afi River,Okwangwo,1,site contact,55,1639.151061,1,943,703,9.037636,6.212793,1,48,False
+2020,broad,Afi River,Okwangwo,2,between wider components,55,1639.151061,58,943,767,9.054883,6.212793,1,1,True
+2020,broad,Mbe Mountains,Okwangwo,1,site contact,131,3904.159800,1,915,951,9.104470,6.220339,1,21,False
+2024,strict,Afi Mountain,Afi River,1,site contact,9,268.224719,3,316,603,9.010686,6.381767,1,0,False
+2024,strict,Afi Mountain,Mbe Mountains,1,between wider components,1,29.802747,5,845,664,9.027125,6.239204,1,0,False
+2024,strict,Afi Mountain,Okwangwo,1,between wider components,1,29.802747,5,845,664,9.027125,6.239204,1,0,False
+2024,strict,Afi River,Mbe Mountains,1,site contact,13,387.435705,1,950,707,9.038714,6.210907,1,0,False
+2024,strict,Afi River,Okwangwo,1,site contact,13,387.435705,9,946,707,9.038714,6.211985,1,0,False
+2024,strict,Afi River,Okwangwo,2,between wider components,13,387.435705,26,940,845,9.075904,6.213602,1,0,False
+2024,strict,Mbe Mountains,Okwangwo,1,site contact,57,1698.756554,7,957,931,9.099080,6.209020,1,0,False
+2024,broad,Afi Mountain,Afi River,1,site contact,23,685.463171,2,315,608,9.012034,6.382036,1,29,False
+2024,broad,Afi Mountain,Mbe Mountains,1,between wider components,7,208.619226,5,845,666,9.027664,6.239204,1,6,False
+2024,broad,Afi Mountain,Okwangwo,1,between wider components,7,208.619226,5,845,666,9.027664,6.239204,1,6,False
+2024,broad,Afi River,Mbe Mountains,1,site contact,31,923.885143,7,890,700,9.036827,6.227077,1,28,False
+2024,broad,Afi River,Okwangwo,1,site contact,31,923.885143,12,966,711,9.039792,6.206595,1,54,False
+2024,broad,Mbe Mountains,Okwangwo,1,site contact,119,3546.526841,1,906,954,9.105279,6.222765,1,29,False

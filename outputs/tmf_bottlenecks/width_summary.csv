@@ -1,0 +1,33 @@
+year,forest_definition,required_cells,approx_required_width_m,connected_pairs,retaining_proportion,connected_pairs_with_observed_halo,pairs_lost_since_previous_threshold
+2020,strict,1,29.802747,6,1.000000,6,
+2020,strict,3,89.408240,6,1.000000,6,
+2020,strict,5,149.013733,4,0.666667,4,Afi Mountain – Mbe Mountains; Afi Mountain – Okwangwo
+2020,strict,7,208.619226,4,0.666667,4,
+2020,strict,11,327.830212,4,0.666667,4,
+2020,strict,17,506.646692,3,0.500000,3,Afi River – Okwangwo
+2020,strict,25,745.068664,2,0.333333,2,Afi Mountain – Afi River
+2020,strict,35,1043.096130,1,0.166667,1,Afi River – Mbe Mountains
+2020,broad,1,29.802747,6,1.000000,6,
+2020,broad,3,89.408240,6,1.000000,6,
+2020,broad,5,149.013733,6,1.000000,6,
+2020,broad,7,208.619226,6,1.000000,6,
+2020,broad,11,327.830212,6,1.000000,6,
+2020,broad,17,506.646692,4,0.666667,4,Afi Mountain – Mbe Mountains; Afi Mountain – Okwangwo
+2020,broad,25,745.068664,4,0.666667,4,
+2020,broad,35,1043.096130,3,0.500000,3,Afi Mountain – Afi River
+2024,strict,1,29.802747,6,1.000000,6,
+2024,strict,3,89.408240,4,0.666667,4,Afi Mountain – Mbe Mountains; Afi Mountain – Okwangwo
+2024,strict,5,149.013733,4,0.666667,4,
+2024,strict,7,208.619226,4,0.666667,4,
+2024,strict,11,327.830212,3,0.500000,3,Afi Mountain – Afi River
+2024,strict,17,506.646692,1,0.166667,1,Afi River – Mbe Mountains; Afi River – Okwangwo
+2024,strict,25,745.068664,1,0.166667,1,
+2024,strict,35,1043.096130,1,0.166667,1,
+2024,broad,1,29.802747,6,1.000000,6,
+2024,broad,3,89.408240,6,1.000000,6,
+2024,broad,5,149.013733,6,1.000000,6,
+2024,broad,7,208.619226,6,1.000000,6,
+2024,broad,11,327.830212,4,0.666667,4,Afi Mountain – Mbe Mountains; Afi Mountain – Okwangwo
+2024,broad,17,506.646692,4,0.666667,4,
+2024,broad,25,745.068664,3,0.500000,3,Afi Mountain – Afi River
+2024,broad,35,1043.096130,1,0.166667,1,Afi River – Mbe Mountains; Afi River – Okwangwo

@@ -13,6 +13,7 @@ Conservation landscape assessment covering Afi Mountain Wildlife Sanctuary, Afi 
 - [Disturbance and regrowth maps](outputs/tmf_v1_2025/disturbance_and_regrowth.png), [mapped transition areas](outputs/tmf_v1_2025/interval_unique_change.csv) and [disturbance concentration grid](outputs/tmf_v1_2025/disturbance_concentration.csv)
 - [Continuous forest maps](outputs/tmf_v1_2025/continuous_forest_patches.png), [patch metrics](outputs/tmf_v1_2025/patch_metrics.csv) and [shared-patch tests between conservation areas](outputs/tmf_v1_2025/continuous_forest_between_sites.csv)
 - [Methods, literature and limits](docs/jrc_landscape_analysis_report.md) and [source and run manifest](outputs/tmf_v1_2025/run_manifest.json)
+- [Forest-width bottleneck analysis](docs/forest_connectivity_bottleneck_report.md), [persistence by conservation-area pair](outputs/tmf_bottlenecks/pair_persistence.csv) and [bottleneck map](outputs/tmf_bottlenecks/forest_width_bottlenecks.png)
 
 ## Map
 ![Working boundaries and analytical envelope](outputs/maps/working_boundaries_and_envelope.png)
@@ -64,6 +65,16 @@ $mirror = "$project\data\raw\jrc_tmf\v1_2025\N10_E0"
 The script uses the retained 25 November 2026 analytical envelope and the recovered 28 November 2026 WDPCA source polygons in `data/external/boundaries/`. A fresh checkout does not ship these geometries. Regenerate them with `notebooks/01_build_working_boundaries.py` using the adopted [boundary method](docs/study_area_and_boundary_report.md), scan newly downloaded inputs, then pass the local paths with `--envelope` and `--sites`. Compare the resulting extent, site areas and centre counts with the [run manifest](outputs/tmf_v1_2025/run_manifest.json); use the archived inputs for exact replay if boundaries change. `--output` selects a different output directory. If all five direct JRC inputs are available, `--intermediate-mirror` can be omitted.
 
 Map and data attribution: **Source: EC JRC**, TMF v1.2025, [Vancutsem et al. (2021)](https://doi.org/10.1126/sciadv.abe1603). Working site outlines: UNEP-WCMC / IUCN.
+
+### Reproduce the width analysis
+
+Use the previously generated JRC endpoint GeoTIFFs and `run_manifest.json` from step 08, plus the same working boundaries and original 2020 and 2024 JRC tiles for the envelope edge check. From the workspace root, with `$project` set as above:
+
+```powershell
+& .\.venv\Scripts\python.exe -B "$project\notebooks\09_forest_connectivity_bottlenecks.py"
+```
+
+The tables, map and run manifest are written to `outputs/tmf_bottlenecks/`. See the [width analysis report](docs/forest_connectivity_bottleneck_report.md) for interpretation.
 
 ## Credentials and data
 - Copy `.env.example` to `.env` locally if needed and keep secrets out of Git.

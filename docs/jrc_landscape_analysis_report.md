@@ -70,6 +70,8 @@ Patch IDs are connected components on the clipped grid. The [inventory](../outpu
 
 **Between sites.** For each [pairwise scenario](../outputs/tmf_v1_2025/continuous_forest_between_sites.csv), patches are labelled over the full envelope before testing whether they intersect each site. A shared patch requires mapped continuity through qualifying cells somewhere within the envelope, with no allowed jumps across gaps. The calculation also measures how much of each site’s retained forest belongs to shared components. All six site pairs share at least one retained mapped patch at both endpoints in every tested setting. This binary measure is coarse: under the strict main-grid rule, only **20.94% in 2020** and **20.88% in 2024** of Afi Mountain’s retained undisturbed TMF shares a patch with Mbe or Okwangwo, versus **98.93%** and **98.89%** under the broad rule. Thus the choice of forest classes matters even when the binary answer stays the same. The [component maps](../outputs/tmf_v1_2025/continuous_forest_patches.png) show the dominant patch and smaller components. A continuous patch can depend on narrow links; this analysis does not measure their width or redundancy.
 
+The [follow-up width analysis](forest_connectivity_bottleneck_report.md) tests which of these connections persist when narrow mapped links are removed.
+
 ## 5. Positioning and limits of inference
 
 | Prior work | Relationship to this assessment |

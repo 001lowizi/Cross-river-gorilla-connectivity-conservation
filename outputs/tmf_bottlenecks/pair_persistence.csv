@@ -1,0 +1,193 @@
+year,forest_definition,required_cells,approx_required_width_m,area_a,area_b,connected,lost_since_previous_threshold,eligible_cells_a,eligible_cells_b,connected_with_observed_halo,broad_only_at_same_threshold
+2020,strict,1,29.802747,Afi Mountain,Afi River,True,False,76901,299986,True,False
+2020,strict,1,29.802747,Afi Mountain,Mbe Mountains,True,False,76901,91344,True,False
+2020,strict,1,29.802747,Afi Mountain,Okwangwo,True,False,76901,625370,True,False
+2020,strict,1,29.802747,Afi River,Mbe Mountains,True,False,299986,91344,True,False
+2020,strict,1,29.802747,Afi River,Okwangwo,True,False,299986,625370,True,False
+2020,strict,1,29.802747,Mbe Mountains,Okwangwo,True,False,91344,625370,True,False
+2020,strict,3,89.408240,Afi Mountain,Afi River,True,False,46321,231847,True,False
+2020,strict,3,89.408240,Afi Mountain,Mbe Mountains,True,False,46321,77683,True,False
+2020,strict,3,89.408240,Afi Mountain,Okwangwo,True,False,46321,583642,True,False
+2020,strict,3,89.408240,Afi River,Mbe Mountains,True,False,231847,77683,True,False
+2020,strict,3,89.408240,Afi River,Okwangwo,True,False,231847,583642,True,False
+2020,strict,3,89.408240,Mbe Mountains,Okwangwo,True,False,77683,583642,True,False
+2020,strict,5,149.013733,Afi Mountain,Afi River,True,False,28064,177506,True,False
+2020,strict,5,149.013733,Afi Mountain,Mbe Mountains,False,True,28064,65092,False,True
+2020,strict,5,149.013733,Afi Mountain,Okwangwo,False,True,28064,547189,False,True
+2020,strict,5,149.013733,Afi River,Mbe Mountains,True,False,177506,65092,True,False
+2020,strict,5,149.013733,Afi River,Okwangwo,True,False,177506,547189,True,False
+2020,strict,5,149.013733,Mbe Mountains,Okwangwo,True,False,65092,547189,True,False
+2020,strict,7,208.619226,Afi Mountain,Afi River,True,False,17410,137146,True,False
+2020,strict,7,208.619226,Afi Mountain,Mbe Mountains,False,False,17410,55116,False,True
+2020,strict,7,208.619226,Afi Mountain,Okwangwo,False,False,17410,516299,False,True
+2020,strict,7,208.619226,Afi River,Mbe Mountains,True,False,137146,55116,True,False
+2020,strict,7,208.619226,Afi River,Okwangwo,True,False,137146,516299,True,False
+2020,strict,7,208.619226,Mbe Mountains,Okwangwo,True,False,55116,516299,True,False
+2020,strict,11,327.830212,Afi Mountain,Afi River,True,False,6286,84314,True,False
+2020,strict,11,327.830212,Afi Mountain,Mbe Mountains,False,False,6286,40771,False,True
+2020,strict,11,327.830212,Afi Mountain,Okwangwo,False,False,6286,464137,False,True
+2020,strict,11,327.830212,Afi River,Mbe Mountains,True,False,84314,40771,True,False
+2020,strict,11,327.830212,Afi River,Okwangwo,True,False,84314,464137,True,False
+2020,strict,11,327.830212,Mbe Mountains,Okwangwo,True,False,40771,464137,True,False
+2020,strict,17,506.646692,Afi Mountain,Afi River,True,False,992,42294,True,False
+2020,strict,17,506.646692,Afi Mountain,Mbe Mountains,False,False,992,26729,False,False
+2020,strict,17,506.646692,Afi Mountain,Okwangwo,False,False,992,400637,False,False
+2020,strict,17,506.646692,Afi River,Mbe Mountains,True,False,42294,26729,True,False
+2020,strict,17,506.646692,Afi River,Okwangwo,False,True,42294,400637,False,True
+2020,strict,17,506.646692,Mbe Mountains,Okwangwo,True,False,26729,400637,True,False
+2020,strict,25,745.068664,Afi Mountain,Afi River,False,True,7,16115,False,True
+2020,strict,25,745.068664,Afi Mountain,Mbe Mountains,False,False,7,15553,False,False
+2020,strict,25,745.068664,Afi Mountain,Okwangwo,False,False,7,333035,False,False
+2020,strict,25,745.068664,Afi River,Mbe Mountains,True,False,16115,15553,True,False
+2020,strict,25,745.068664,Afi River,Okwangwo,False,False,16115,333035,False,True
+2020,strict,25,745.068664,Mbe Mountains,Okwangwo,True,False,15553,333035,True,False
+2020,strict,35,1043.096130,Afi Mountain,Afi River,False,False,0,4018,False,False
+2020,strict,35,1043.096130,Afi Mountain,Mbe Mountains,False,False,0,8039,False,False
+2020,strict,35,1043.096130,Afi Mountain,Okwangwo,False,False,0,268141,False,False
+2020,strict,35,1043.096130,Afi River,Mbe Mountains,False,True,4018,8039,False,True
+2020,strict,35,1043.096130,Afi River,Okwangwo,False,False,4018,268141,False,True
+2020,strict,35,1043.096130,Mbe Mountains,Okwangwo,True,False,8039,268141,True,False
+2020,broad,1,29.802747,Afi Mountain,Afi River,True,False,94738,337586,True,False
+2020,broad,1,29.802747,Afi Mountain,Mbe Mountains,True,False,94738,95695,True,False
+2020,broad,1,29.802747,Afi Mountain,Okwangwo,True,False,94738,641948,True,False
+2020,broad,1,29.802747,Afi River,Mbe Mountains,True,False,337586,95695,True,False
+2020,broad,1,29.802747,Afi River,Okwangwo,True,False,337586,641948,True,False
+2020,broad,1,29.802747,Mbe Mountains,Okwangwo,True,False,95695,641948,True,False
+2020,broad,3,89.408240,Afi Mountain,Afi River,True,False,78985,318386,True,False
+2020,broad,3,89.408240,Afi Mountain,Mbe Mountains,True,False,78985,92814,True,False
+2020,broad,3,89.408240,Afi Mountain,Okwangwo,True,False,78985,627045,True,False
+2020,broad,3,89.408240,Afi River,Mbe Mountains,True,False,318386,92814,True,False
+2020,broad,3,89.408240,Afi River,Okwangwo,True,False,318386,627045,True,False
+2020,broad,3,89.408240,Mbe Mountains,Okwangwo,True,False,92814,627045,True,False
+2020,broad,5,149.013733,Afi Mountain,Afi River,True,False,66899,298322,True,False
+2020,broad,5,149.013733,Afi Mountain,Mbe Mountains,True,False,66899,89241,True,True
+2020,broad,5,149.013733,Afi Mountain,Okwangwo,True,False,66899,610678,True,True
+2020,broad,5,149.013733,Afi River,Mbe Mountains,True,False,298322,89241,True,False
+2020,broad,5,149.013733,Afi River,Okwangwo,True,False,298322,610678,True,False
+2020,broad,5,149.013733,Mbe Mountains,Okwangwo,True,False,89241,610678,True,False
+2020,broad,7,208.619226,Afi Mountain,Afi River,True,False,57134,277863,True,False
+2020,broad,7,208.619226,Afi Mountain,Mbe Mountains,True,False,57134,85198,True,True
+2020,broad,7,208.619226,Afi Mountain,Okwangwo,True,False,57134,593681,True,True
+2020,broad,7,208.619226,Afi River,Mbe Mountains,True,False,277863,85198,True,False
+2020,broad,7,208.619226,Afi River,Okwangwo,True,False,277863,593681,True,False
+2020,broad,7,208.619226,Mbe Mountains,Okwangwo,True,False,85198,593681,True,False
+2020,broad,11,327.830212,Afi Mountain,Afi River,True,False,41799,237595,True,False
+2020,broad,11,327.830212,Afi Mountain,Mbe Mountains,True,False,41799,76324,True,True
+2020,broad,11,327.830212,Afi Mountain,Okwangwo,True,False,41799,560614,True,True
+2020,broad,11,327.830212,Afi River,Mbe Mountains,True,False,237595,76324,True,False
+2020,broad,11,327.830212,Afi River,Okwangwo,True,False,237595,560614,True,False
+2020,broad,11,327.830212,Mbe Mountains,Okwangwo,True,False,76324,560614,True,False
+2020,broad,17,506.646692,Afi Mountain,Afi River,True,False,25286,184288,True,False
+2020,broad,17,506.646692,Afi Mountain,Mbe Mountains,False,True,25286,63008,False,False
+2020,broad,17,506.646692,Afi Mountain,Okwangwo,False,True,25286,514350,False,False
+2020,broad,17,506.646692,Afi River,Mbe Mountains,True,False,184288,63008,True,False
+2020,broad,17,506.646692,Afi River,Okwangwo,True,False,184288,514350,True,True
+2020,broad,17,506.646692,Mbe Mountains,Okwangwo,True,False,63008,514350,True,False
+2020,broad,25,745.068664,Afi Mountain,Afi River,True,False,11797,131548,True,True
+2020,broad,25,745.068664,Afi Mountain,Mbe Mountains,False,False,11797,47345,False,False
+2020,broad,25,745.068664,Afi Mountain,Okwangwo,False,False,11797,457567,False,False
+2020,broad,25,745.068664,Afi River,Mbe Mountains,True,False,131548,47345,True,False
+2020,broad,25,745.068664,Afi River,Okwangwo,True,False,131548,457567,True,True
+2020,broad,25,745.068664,Mbe Mountains,Okwangwo,True,False,47345,457567,True,False
+2020,broad,35,1043.096130,Afi Mountain,Afi River,False,True,3581,88368,False,False
+2020,broad,35,1043.096130,Afi Mountain,Mbe Mountains,False,False,3581,32255,False,False
+2020,broad,35,1043.096130,Afi Mountain,Okwangwo,False,False,3581,394772,False,False
+2020,broad,35,1043.096130,Afi River,Mbe Mountains,True,False,88368,32255,True,True
+2020,broad,35,1043.096130,Afi River,Okwangwo,True,False,88368,394772,True,True
+2020,broad,35,1043.096130,Mbe Mountains,Okwangwo,True,False,32255,394772,True,False
+2024,strict,1,29.802747,Afi Mountain,Afi River,True,False,73603,283009,True,False
+2024,strict,1,29.802747,Afi Mountain,Mbe Mountains,True,False,73603,89302,True,False
+2024,strict,1,29.802747,Afi Mountain,Okwangwo,True,False,73603,619903,True,False
+2024,strict,1,29.802747,Afi River,Mbe Mountains,True,False,283009,89302,True,False
+2024,strict,1,29.802747,Afi River,Okwangwo,True,False,283009,619903,True,False
+2024,strict,1,29.802747,Mbe Mountains,Okwangwo,True,False,89302,619903,True,False
+2024,strict,3,89.408240,Afi Mountain,Afi River,True,False,41487,194829,True,False
+2024,strict,3,89.408240,Afi Mountain,Mbe Mountains,False,True,41487,72503,False,True
+2024,strict,3,89.408240,Afi Mountain,Okwangwo,False,True,41487,570746,False,True
+2024,strict,3,89.408240,Afi River,Mbe Mountains,True,False,194829,72503,True,False
+2024,strict,3,89.408240,Afi River,Okwangwo,True,False,194829,570746,True,False
+2024,strict,3,89.408240,Mbe Mountains,Okwangwo,True,False,72503,570746,True,False
+2024,strict,5,149.013733,Afi Mountain,Afi River,True,False,23376,131871,True,False
+2024,strict,5,149.013733,Afi Mountain,Mbe Mountains,False,False,23376,58470,False,True
+2024,strict,5,149.013733,Afi Mountain,Okwangwo,False,False,23376,528747,False,True
+2024,strict,5,149.013733,Afi River,Mbe Mountains,True,False,131871,58470,True,False
+2024,strict,5,149.013733,Afi River,Okwangwo,True,False,131871,528747,True,False
+2024,strict,5,149.013733,Mbe Mountains,Okwangwo,True,False,58470,528747,True,False
+2024,strict,7,208.619226,Afi Mountain,Afi River,True,False,13650,89693,True,False
+2024,strict,7,208.619226,Afi Mountain,Mbe Mountains,False,False,13650,48168,False,True
+2024,strict,7,208.619226,Afi Mountain,Okwangwo,False,False,13650,493253,False,True
+2024,strict,7,208.619226,Afi River,Mbe Mountains,True,False,89693,48168,True,False
+2024,strict,7,208.619226,Afi River,Okwangwo,True,False,89693,493253,True,False
+2024,strict,7,208.619226,Mbe Mountains,Okwangwo,True,False,48168,493253,True,False
+2024,strict,11,327.830212,Afi Mountain,Afi River,False,True,4203,41118,False,True
+2024,strict,11,327.830212,Afi Mountain,Mbe Mountains,False,False,4203,34059,False,False
+2024,strict,11,327.830212,Afi Mountain,Okwangwo,False,False,4203,431829,False,False
+2024,strict,11,327.830212,Afi River,Mbe Mountains,True,False,41118,34059,True,False
+2024,strict,11,327.830212,Afi River,Okwangwo,True,False,41118,431829,True,False
+2024,strict,11,327.830212,Mbe Mountains,Okwangwo,True,False,34059,431829,True,False
+2024,strict,17,506.646692,Afi Mountain,Afi River,False,False,426,12366,False,True
+2024,strict,17,506.646692,Afi Mountain,Mbe Mountains,False,False,426,20692,False,False
+2024,strict,17,506.646692,Afi Mountain,Okwangwo,False,False,426,355586,False,False
+2024,strict,17,506.646692,Afi River,Mbe Mountains,False,True,12366,20692,False,True
+2024,strict,17,506.646692,Afi River,Okwangwo,False,True,12366,355586,False,True
+2024,strict,17,506.646692,Mbe Mountains,Okwangwo,True,False,20692,355586,True,False
+2024,strict,25,745.068664,Afi Mountain,Afi River,False,False,0,1868,False,False
+2024,strict,25,745.068664,Afi Mountain,Mbe Mountains,False,False,0,10935,False,False
+2024,strict,25,745.068664,Afi Mountain,Okwangwo,False,False,0,274309,False,False
+2024,strict,25,745.068664,Afi River,Mbe Mountains,False,False,1868,10935,False,True
+2024,strict,25,745.068664,Afi River,Okwangwo,False,False,1868,274309,False,True
+2024,strict,25,745.068664,Mbe Mountains,Okwangwo,True,False,10935,274309,True,False
+2024,strict,35,1043.096130,Afi Mountain,Afi River,False,False,0,69,False,False
+2024,strict,35,1043.096130,Afi Mountain,Mbe Mountains,False,False,0,4111,False,False
+2024,strict,35,1043.096130,Afi Mountain,Okwangwo,False,False,0,198110,False,False
+2024,strict,35,1043.096130,Afi River,Mbe Mountains,False,False,69,4111,False,False
+2024,strict,35,1043.096130,Afi River,Okwangwo,False,False,69,198110,False,False
+2024,strict,35,1043.096130,Mbe Mountains,Okwangwo,True,False,4111,198110,True,False
+2024,broad,1,29.802747,Afi Mountain,Afi River,True,False,94226,333433,True,False
+2024,broad,1,29.802747,Afi Mountain,Mbe Mountains,True,False,94226,95443,True,False
+2024,broad,1,29.802747,Afi Mountain,Okwangwo,True,False,94226,641001,True,False
+2024,broad,1,29.802747,Afi River,Mbe Mountains,True,False,333433,95443,True,False
+2024,broad,1,29.802747,Afi River,Okwangwo,True,False,333433,641001,True,False
+2024,broad,1,29.802747,Mbe Mountains,Okwangwo,True,False,95443,641001,True,False
+2024,broad,3,89.408240,Afi Mountain,Afi River,True,False,77513,303114,True,False
+2024,broad,3,89.408240,Afi Mountain,Mbe Mountains,True,False,77513,91715,True,True
+2024,broad,3,89.408240,Afi Mountain,Okwangwo,True,False,77513,623607,True,True
+2024,broad,3,89.408240,Afi River,Mbe Mountains,True,False,303114,91715,True,False
+2024,broad,3,89.408240,Afi River,Okwangwo,True,False,303114,623607,True,False
+2024,broad,3,89.408240,Mbe Mountains,Okwangwo,True,False,91715,623607,True,False
+2024,broad,5,149.013733,Afi Mountain,Afi River,True,False,64212,269894,True,False
+2024,broad,5,149.013733,Afi Mountain,Mbe Mountains,True,False,64212,87013,True,True
+2024,broad,5,149.013733,Afi Mountain,Okwangwo,True,False,64212,604671,True,True
+2024,broad,5,149.013733,Afi River,Mbe Mountains,True,False,269894,87013,True,False
+2024,broad,5,149.013733,Afi River,Okwangwo,True,False,269894,604671,True,False
+2024,broad,5,149.013733,Mbe Mountains,Okwangwo,True,False,87013,604671,True,False
+2024,broad,7,208.619226,Afi Mountain,Afi River,True,False,53164,236405,True,False
+2024,broad,7,208.619226,Afi Mountain,Mbe Mountains,True,False,53164,81716,True,True
+2024,broad,7,208.619226,Afi Mountain,Okwangwo,True,False,53164,585333,True,True
+2024,broad,7,208.619226,Afi River,Mbe Mountains,True,False,236405,81716,True,False
+2024,broad,7,208.619226,Afi River,Okwangwo,True,False,236405,585333,True,False
+2024,broad,7,208.619226,Mbe Mountains,Okwangwo,True,False,81716,585333,True,False
+2024,broad,11,327.830212,Afi Mountain,Afi River,True,False,35879,175387,True,True
+2024,broad,11,327.830212,Afi Mountain,Mbe Mountains,False,True,35879,70584,False,False
+2024,broad,11,327.830212,Afi Mountain,Okwangwo,False,True,35879,547987,False,False
+2024,broad,11,327.830212,Afi River,Mbe Mountains,True,False,175387,70584,True,False
+2024,broad,11,327.830212,Afi River,Okwangwo,True,False,175387,547987,True,False
+2024,broad,11,327.830212,Mbe Mountains,Okwangwo,True,False,70584,547987,True,False
+2024,broad,17,506.646692,Afi Mountain,Afi River,True,False,18785,106113,True,True
+2024,broad,17,506.646692,Afi Mountain,Mbe Mountains,False,False,18785,55365,False,False
+2024,broad,17,506.646692,Afi Mountain,Okwangwo,False,False,18785,497243,False,False
+2024,broad,17,506.646692,Afi River,Mbe Mountains,True,False,106113,55365,True,True
+2024,broad,17,506.646692,Afi River,Okwangwo,True,False,106113,497243,True,True
+2024,broad,17,506.646692,Mbe Mountains,Okwangwo,True,False,55365,497243,True,False
+2024,broad,25,745.068664,Afi Mountain,Afi River,False,True,7762,51667,False,False
+2024,broad,25,745.068664,Afi Mountain,Mbe Mountains,False,False,7762,39100,False,False
+2024,broad,25,745.068664,Afi Mountain,Okwangwo,False,False,7762,436691,False,False
+2024,broad,25,745.068664,Afi River,Mbe Mountains,True,False,51667,39100,True,True
+2024,broad,25,745.068664,Afi River,Okwangwo,True,False,51667,436691,True,True
+2024,broad,25,745.068664,Mbe Mountains,Okwangwo,True,False,39100,436691,True,False
+2024,broad,35,1043.096130,Afi Mountain,Afi River,False,False,2387,19800,False,False
+2024,broad,35,1043.096130,Afi Mountain,Mbe Mountains,False,False,2387,24319,False,False
+2024,broad,35,1043.096130,Afi Mountain,Okwangwo,False,False,2387,373066,False,False
+2024,broad,35,1043.096130,Afi River,Mbe Mountains,False,True,19800,24319,False,False
+2024,broad,35,1043.096130,Afi River,Okwangwo,False,True,19800,373066,False,False
+2024,broad,35,1043.096130,Mbe Mountains,Okwangwo,True,False,24319,373066,True,False

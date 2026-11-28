@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import patheffects
 from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from .tmf_analysis import GEOD, SITE_IDS
@@ -111,3 +112,46 @@ def continuity_map(out, panels, grid, regions):
         ax.set_title(title, loc="left", fontsize=10, fontweight="bold")
     _save(fig, out, "Continuous mapped forest | 2020 and 2024",
           "Nominal 30 m grain, four side neighbours, minimum patch area 0.5 ha. Colours indicate map components.", palette, 3)
+
+
+def bottleneck_map(out, layers, valid, grid, regions, panels, cutoff_cells):
+    """Draw diagnostic routes and the limiting sections identified along them."""
+    fig, axs = plt.subplots(2, 2, figsize=(12.0, 9.8))
+    fig.subplots_adjust(left=0.04, right=0.98, top=0.91, bottom=0.15, wspace=0.07, hspace=0.19)
+    palette = [("#8bb49d", "Undisturbed TMF"), ("#dbc384", "Degraded TMF"), ("#e9e6e4", "Other valid cover")]
+    types = {"between wider components": ("o", "#bd302e"), "site contact": ("D", "#7246aa")}
+    titles = {"strict": "Undisturbed TMF", "broad": "Undisturbed + degraded TMF"}
+    longitude, latitude = grid.centres()
+    for ax, ((year, definition), routes) in zip(axs.flat, panels.items()):
+        values = np.minimum(layers[year], 3)
+        _coded(ax, np.ma.masked_where(~valid, values), grid, regions, palette)
+        ax.set_title(f"{year} | {titles[definition]}", loc="left", fontsize=12, fontweight="bold")
+        selected = [(w, route) for w, route in routes if w < cutoff_cells]
+        if not selected and routes:
+            lowest = min(w for w, _ in routes)
+            selected = [(w, route) for w, route in routes if w == lowest]
+        marked = set()
+        for _, route in selected:
+            rows, cols = route.cells.T
+            ax.plot(longitude[cols], latitude[rows], lw=1.15, color="#214b70", alpha=0.78, zorder=3)
+            for kind, cells in route.sections:
+                r, c = cells[len(cells) // 2]
+                if (kind, r, c) in marked:
+                    continue
+                marked.add((kind, r, c))
+                marker, color = types[kind]
+                ax.scatter(longitude[c], latitude[r], marker=marker, facecolor=color, edgecolor="white",
+                           linewidth=0.7, s=32, zorder=4)
+    handles = [Patch(facecolor=color, label=name) for color, name in palette]
+    handles.append(Line2D([], [], color="#214b70", label="Representative forest route"))
+    handles.extend(Line2D([], [], marker=marker, color=color, ls="None", label=label) for label, (marker, color)
+                   in (("Potential bottleneck", types["between wider components"]), ("Limiting site contact", types["site contact"])))
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.035, 0.068), ncol=3, fontsize=9, frameon=False)
+    fig.suptitle("Where mapped forest connections narrow", x=0.04, ha="left", fontsize=17, fontweight="bold", color="#23313e")
+    fig.text(0.04, 0.049, f"Shown: routes for pairs that fail the {cutoff_cells}-cell width test; if none fail, the narrowest pair(s).",
+             fontsize=9, color="#37474f")
+    fig.text(0.04, 0.031, "Lines and markers show raster measurements. A segment may be shared by several pairs.",
+             fontsize=8.5, color="#37474f")
+    fig.text(0.04, 0.014, ATTRIBUTION, fontsize=8.5, color="#37474f")
+    fig.savefig(out, dpi=210, bbox_inches="tight", pad_inches=0.16)
+    plt.close(fig)
