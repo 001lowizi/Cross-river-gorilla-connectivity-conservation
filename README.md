@@ -47,52 +47,69 @@ py -3.10 -m venv .venv
 
 You can select this `.venv` interpreter in VS Code/Jupyter. The offline unit tests run without imagery. Full pilot replay requires local inputs, including the catalogue, boundary files and historical manifests described in the [readiness report](docs/classification_readiness_report.md#5-technical-integrity-findings-from-this-workspace-copy). Published figures can be viewed without those inputs.
 
-## Reproduce the JRC analysis
+## Reproduce the analyses
 
-From the workspace root with the shared Python 3.10 `.venv`:
+All commands below run from the **repository root** — the folder that contains `notebooks/`, `src/`, `docs/` and `outputs/`. Each notebook resolves its own input paths from its own location, so no `$project` path variable is required. The commands assume the Python 3.10 `.venv` described in [Environment](#environment) exists in the repository root.
+
+### Public files vs locally required inputs
+
+**Shipped in the repository (public):** source code, tests, all documentation, the published tables, figures and run manifests under `outputs/`, plus two boundary files that may be redistributed — `data/external/boundaries/nigeria_adm0_gbopen_20261125.geojson` (geoBoundaries gbOpen, CC BY 4.0) and `data/external/boundaries/boundary_audit_20261125.json`.
+
+**Not shipped (git-ignored; regenerate locally):**
+
+| Local input | Why it is not committed | How to obtain it |
+|---|---|---|
+| WDPCA working polygons and the derived analytical envelope in `data/external/boundaries/` | WDPCA no-redistribution licence; see [`docs/boundary_source_register.csv`](docs/boundary_source_register.csv) | `notebooks/01_build_working_boundaries.py` re-downloads the four polygons and rebuilds the envelope with the adopted [boundary method](docs/study_area_and_boundary_report.md) |
+| JRC TMF tiles in `data/raw/jrc_tmf/` | bulk raster data | `notebooks/07_download_tmf.py` (public JRC and Epoch downloads) |
+| Sentinel-2 window caches in `data/interim/` | bulk imagery | `notebooks/10_afi_bottleneck_sentinel2.py probe` (public Earth Search COGs) |
+
+Scan anything newly downloaded with Microsoft Defender before running the analyses. Freshly downloaded boundary files are not guaranteed to be byte-identical to the retained 25/28 November 2026 inputs behind the published numbers: compare extent, site areas and centre counts against the run manifests, and keep the archived inputs if byte-exact replay matters.
+
+### 1. JRC forest-condition analysis
+
+Download the five annual JRC TMF v1.2025 tiles. The 2023 direct transfer previously timed out, so the completed run also fetches the same-release Epoch copy for that intermediate year and verifies the official endpoints against the Epoch copies:
 
 ```powershell
-$project = 'flood cross river\habitat conservation\cross-river-gorilla-forest-connectivity'
-& .\.venv\Scripts\python.exe -B "$project\notebooks\07_download_tmf.py" 2020 2021 2022 2024
-& .\.venv\Scripts\python.exe -B "$project\notebooks\07_download_tmf.py" --mirror 2020 2023 2024
+.\.venv\Scripts\python.exe -B notebooks\07_download_tmf.py 2020 2021 2022 2024
+.\.venv\Scripts\python.exe -B notebooks\07_download_tmf.py --mirror 2020 2023 2024
 ```
 
-Scan the downloaded inputs with Microsoft Defender before running the analysis. The 2023 direct transfer timed out; the completed run uses the same-release Epoch copy for that intermediate year and checks the official endpoints against the Epoch copies. The [completed run manifest](outputs/tmf_v1_2025/run_manifest.json) records the exact URLs and byte hashes for later source checks.
+Then run the landscape analysis. It needs the local boundary inputs from the table above; the defaults point at `data/external/boundaries/`, or pass `--envelope` and `--sites` explicitly:
 
 ```powershell
-$mirror = "$project\data\raw\jrc_tmf\v1_2025\N10_E0"
-& .\.venv\Scripts\python.exe -B "$project\notebooks\08_jrc_landscape_analysis.py" --verify-mirror $mirror --intermediate-mirror $mirror
+$mirror = 'data\raw\jrc_tmf\v1_2025\N10_E0'
+.\.venv\Scripts\python.exe -B notebooks\08_jrc_landscape_analysis.py --verify-mirror $mirror --intermediate-mirror $mirror
 ```
 
-The script uses the retained 25 November 2026 analytical envelope and the recovered 28 November 2026 WDPCA source polygons in `data/external/boundaries/`. A fresh checkout does not ship these geometries. Regenerate them with `notebooks/01_build_working_boundaries.py` using the adopted [boundary method](docs/study_area_and_boundary_report.md), scan newly downloaded inputs, then pass the local paths with `--envelope` and `--sites`. Compare the resulting extent, site areas and centre counts with the [run manifest](outputs/tmf_v1_2025/run_manifest.json); use the archived inputs for exact replay if boundaries change. `--output` selects a different output directory. If all five direct JRC inputs are available, `--intermediate-mirror` can be omitted.
+The [completed run manifest](outputs/tmf_v1_2025/run_manifest.json) records the exact URLs and byte hashes for later source checks. `--output` selects a different output directory. If all five direct JRC inputs are present, `--intermediate-mirror` can be omitted.
 
 Map and data attribution: **Source: EC JRC**, TMF v1.2025, [Vancutsem et al. (2021)](https://doi.org/10.1126/sciadv.abe1603). Working site outlines: UNEP-WCMC / IUCN.
 
-### Reproduce the width analysis
+### 2. Reproduce the width analysis
 
-Use the previously generated JRC endpoint GeoTIFFs and `run_manifest.json` from step 08, plus the same working boundaries and original 2020 and 2024 JRC tiles for the envelope edge check. From the workspace root, with `$project` set as above:
+Use the previously generated JRC endpoint GeoTIFFs and `run_manifest.json` from step 1, plus the same working boundaries and the original 2020 and 2024 JRC tiles for the envelope edge check:
 
 ```powershell
-& .\.venv\Scripts\python.exe -B "$project\notebooks\09_forest_connectivity_bottlenecks.py"
+.\.venv\Scripts\python.exe -B notebooks\09_forest_connectivity_bottlenecks.py
 ```
 
 The tables, map and run manifest are written to `outputs/tmf_bottlenecks/`. See the [width analysis report](docs/forest_connectivity_bottleneck_report.md) for interpretation.
 
-### Reproduce the Afi River Sentinel-2 check
+### 3. Reproduce the Afi River Sentinel-2 check
 
-With `$project` and the shared Python 3.10 environment as above, run the local cloud/shadow screen first. This step reads only the small QA windows:
-
-```powershell
-& .\.venv\Scripts\python.exe -B "$project\notebooks\10_afi_bottleneck_sentinel2.py" probe
-```
-
-If a matched set passes the screen, run the spectral comparison. It uses the endpoint JRC GeoTIFFs from step 08. Scan newly downloaded window caches with Microsoft Defender. If the input windows are already cached, add `--offline` to either command.
+Run the local cloud/shadow screen first. It reads only the small QA windows:
 
 ```powershell
-& .\.venv\Scripts\python.exe -B "$project\notebooks\10_afi_bottleneck_sentinel2.py" composite
+.\.venv\Scripts\python.exe -B notebooks\10_afi_bottleneck_sentinel2.py probe
 ```
 
-See the [Afi River report](docs/afi_bottleneck_sentinel2_report.md) for date selection, product identifiers and visual interpretation. The published outputs are under `outputs/afi_bottleneck_sentinel2/`.
+If a matched set passes the screen, run the spectral comparison. It uses the endpoint JRC GeoTIFFs from step 1 and writes the composite and overlay figures to `outputs/afi_bottleneck_sentinel2/`. If the input windows are already cached, add `--offline` to either command:
+
+```powershell
+.\.venv\Scripts\python.exe -B notebooks\10_afi_bottleneck_sentinel2.py composite --offline
+```
+
+The composite figure's locator inset (Nigeria outline + Afi River FR + Sentinel-2 window) draws only when all three boundary files listed above are present locally; without them the figure is produced without the inset rather than with substitute boundaries. See the [Afi River report](docs/afi_bottleneck_sentinel2_report.md) for date selection, product identifiers and visual interpretation.
 
 ## Credentials and data
 - Copy `.env.example` to `.env` locally if needed and keep secrets out of Git.

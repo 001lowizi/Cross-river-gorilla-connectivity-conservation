@@ -69,7 +69,7 @@ def _polygons(geom):
     return [part for part in parts if part.geom_type == "Polygon" and not part.is_empty]
 
 
-def add_locator(fig, locator, position=(0.775, 0.885, 0.185, 0.095)):
+def add_locator(fig, locator, position=(0.735, 0.872, 0.24, 0.112)):
     """Add a Nigeria + Afi River locator pair to the figure header.
 
     ``locator`` holds WGS 84 geometries: ``nigeria``, ``envelope``, ``sites``
@@ -82,14 +82,14 @@ def add_locator(fig, locator, position=(0.775, 0.885, 0.185, 0.095)):
     left, bottom, width, height = position
     ax_ng = fig.add_axes([left, bottom, width * 0.44, height])
     ax_zm = fig.add_axes([left + width * 0.53, bottom, width * 0.47, height])
-    outline = dict(lw=0.6, ec="#607d8b")
+    outline = dict(lw=0.9, ec="#455a64")
 
     for part in _polygons(nigeria):
         ax_ng.fill(*part.exterior.xy, color="#e3e8ec", **outline)
     centre = envelope.centroid
-    ax_ng.scatter([centre.x], [centre.y], s=26, facecolor="none", edgecolor="#c62828", lw=1.0, zorder=3)
-    ax_ng.scatter([centre.x], [centre.y], s=6, color="#c62828", zorder=4)
-    ax_ng.set_title("Nigeria", fontsize=7, pad=2)
+    ax_ng.scatter([centre.x], [centre.y], s=44, facecolor="none", edgecolor="#c62828", lw=1.6, zorder=3)
+    ax_ng.scatter([centre.x], [centre.y], s=11, color="#c62828", zorder=4)
+    ax_ng.set_title("Nigeria", fontsize=8.5, fontweight="bold", pad=2)
     ax_ng.set(xticks=[], yticks=[], aspect="equal")
 
     west, south, east, north = window
@@ -99,19 +99,20 @@ def add_locator(fig, locator, position=(0.775, 0.885, 0.185, 0.095)):
         highlight = name == "Afi River"
         for part in _polygons(geom):
             ax_zm.fill(*part.exterior.xy, color="#a5d6b9" if highlight else "#e3ece7",
-                       ec="#2e5f4f" if highlight else "#90a4ae", lw=0.9 if highlight else 0.5, zorder=2)
+                       ec="#2e5f4f" if highlight else "#78909c", lw=1.2 if highlight else 0.7, zorder=2)
     for part in _polygons(envelope):
-        ax_zm.plot(*part.exterior.xy, color="#c62828", ls="--", lw=0.9, zorder=3)
+        ax_zm.plot(*part.exterior.xy, color="#c62828", ls="--", lw=1.3, zorder=3)
     ax_zm.add_patch(Rectangle((west, south), east - west, north - south, fill=False,
-                              edgecolor="#c62828", lw=1.8, zorder=4))
-    ax_zm.text(cx, south - 0.10 * (north - south), "Sentinel-2 window", ha="center", va="top",
-               fontsize=5.6, color="#c62828", zorder=5)
-    ax_zm.set_title("Afi River FR", fontsize=7, pad=2)
+                              edgecolor="#c62828", lw=2.6, zorder=4))
+    ax_zm.text(cx, south - 0.17 * (north - south), "Sentinel-2 window", ha="center", va="top",
+               fontsize=7, color="#c62828", fontweight="bold", zorder=5)
+    ax_zm.set_title("Afi River FR", fontsize=8.5, fontweight="bold", pad=2)
     ax_zm.set(xlim=(cx - half, cx + half), ylim=(cy - half, cy + half),
               xticks=[], yticks=[], aspect="equal")
     for ax in (ax_ng, ax_zm):
         for spine in ax.spines.values():
-            spine.set_color("#aab2b8")
+            spine.set_color("#455a64")
+            spine.set_linewidth(1.0)
     return True
 
 
