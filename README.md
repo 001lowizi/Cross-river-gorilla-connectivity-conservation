@@ -14,7 +14,8 @@ Conservation landscape assessment covering Afi Mountain Wildlife Sanctuary, Afi 
 - [Continuous forest maps](outputs/tmf_v1_2025/continuous_forest_patches.png), [patch metrics](outputs/tmf_v1_2025/patch_metrics.csv) and [shared-patch tests between conservation areas](outputs/tmf_v1_2025/continuous_forest_between_sites.csv)
 - [Methods, literature and limits](docs/jrc_landscape_analysis_report.md) and [source and run manifest](outputs/tmf_v1_2025/run_manifest.json)
 - [Forest-width bottleneck analysis](docs/forest_connectivity_bottleneck_report.md), [persistence by conservation-area pair](outputs/tmf_bottlenecks/pair_persistence.csv) and [bottleneck map](outputs/tmf_bottlenecks/forest_width_bottlenecks.png)
-- [Targeted Sentinel-2 cross-check at Afi River](docs/afi_bottleneck_sentinel2_report.md), [local availability](outputs/afi_bottleneck_sentinel2/availability.csv) and [JRC overlay](outputs/afi_bottleneck_sentinel2/jrc_tmf_overlay.png)
+- [Targeted Sentinel-2 cross-check at Afi River](docs/afi_bottleneck_sentinel2_report.md), [local availability](outputs/afi_bottleneck_sentinel2/availability.csv), [composite panels with locator inset](outputs/afi_bottleneck_sentinel2/sentinel2_composite_panels.png) and [JRC overlay](outputs/afi_bottleneck_sentinel2/jrc_tmf_overlay.png)
+- [Manuscript outline](docs/manuscript_outline.md) — working title, research questions, contribution, figure plan and verified references
 
 ## Map
 ![Working boundaries and analytical envelope](outputs/maps/working_boundaries_and_envelope.png)
@@ -122,3 +123,6 @@ Stage 3:
 Subsequent stages:
 - `docs/high_resolution_reference_imagery_audit.md` — reference imagery access findings and preliminary open-data comparison
 - `docs/jrc_landscape_analysis_report.md` — verification, annual condition, disturbance, patch and structural continuity assessment
+- `docs/forest_connectivity_bottleneck_report.md` — width test of the mapped connections and limiting sections
+- `docs/afi_bottleneck_sentinel2_report.md` — targeted Sentinel-2 visual cross-check of the Afi River candidate
+- `docs/manuscript_outline.md` — outline for the journal paper: title, questions, contribution, discussion framing, figure captions

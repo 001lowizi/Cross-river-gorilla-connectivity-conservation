@@ -13,7 +13,8 @@ from matplotlib.patches import Patch
 from .tmf_analysis import GEOD, SITE_IDS
 
 
-ATTRIBUTION = "Source: EC JRC, TMF v1.2025 (Vancutsem et al., 2021). Working site outlines: UNEP-WCMC / IUCN."
+ATTRIBUTION = ("Grid: EPSG:4326 (native JRC TMF). Source: EC JRC, TMF v1.2025 (Vancutsem et al., 2021). "
+               "Working site outlines: UNEP-WCMC / IUCN.")
 CONDITION = [
     ("#145537", "Undisturbed TMF"), ("#a5aa45", "Degraded TMF"), ("#ce4c33", "Deforested land"),
     ("#69bca7", "TMF regrowth"), ("#3b80ac", "Water"), ("#ded9d5", "Other land cover"),
@@ -60,10 +61,10 @@ def _coded(ax, values, grid, regions, palette):
 def _save(fig, out, title, caption, palette, columns):
     fig.suptitle(title, x=0.05, ha="left", fontsize=16, fontweight="bold", color="#23313e")
     fig.legend(handles=[Patch(facecolor=color, edgecolor="#aab2b8", label=label) for color, label in palette],
-               loc="lower left", bbox_to_anchor=(0.045, 0.064), ncol=columns, fontsize=8, frameon=False)
-    fig.text(0.05, 0.045, caption, fontsize=8.2, color="#37474f")
-    fig.text(0.05, 0.025, ATTRIBUTION, fontsize=8.2, color="#37474f")
-    fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.16)
+               loc="lower left", bbox_to_anchor=(0.045, 0.070), ncol=columns, fontsize=8.5, frameon=False)
+    fig.text(0.05, 0.046, caption, fontsize=8.5, color="#37474f")
+    fig.text(0.05, 0.022, ATTRIBUTION, fontsize=8.5, color="#37474f")
+    fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.16)
     plt.close(fig)
 
 
@@ -72,7 +73,7 @@ def condition_map(out, layers, valid, grid, regions):
     fig.subplots_adjust(left=0.05, right=0.97, top=0.88, bottom=0.22, wspace=0.06)
     for ax, year in zip(axs, (2020, 2024)):
         _coded(ax, np.ma.masked_where(~valid, layers[year]), grid, regions, CONDITION)
-        ax.set_title(str(year), loc="left", fontsize=12, fontweight="bold")
+        ax.set_title(str(year), loc="left", fontsize=11, fontweight="bold")
     _save(fig, out, "Mapped tropical moist forest condition | 2020 and 2024",
           "Nigerian Cross River landscape. Native nominal 30 m annual classes on common valid support.", CONDITION, 3)
 
@@ -87,16 +88,16 @@ def disturbance_map(out, first, rate, valid, grid, regions):
         "C  Regrowth (deforested to regrowth)",
     )):
         _coded(ax, np.ma.masked_where(~valid, first[code] + 1), grid, regions, palette)
-        ax.set_title(title, loc="left", fontsize=10, fontweight="bold")
+        ax.set_title(title, loc="left", fontsize=11, fontweight="bold")
 
     ax = axs.flat[3]
     ax.set_facecolor("white")
     scale = _draw(ax, np.ma.masked_invalid(rate), grid, regions, cmap="YlOrRd", vmin=0,
                   vmax=max(1, float(np.nanmax(rate))))
     bar = fig.colorbar(scale, ax=ax, fraction=0.04, pad=0.018)
-    bar.set_label("% of valid cell area", fontsize=8)
-    bar.ax.tick_params(labelsize=7)
-    ax.set_title("D  Concentration of degradation or deforestation", loc="left", fontsize=10, fontweight="bold")
+    bar.set_label("% of valid cell area", fontsize=9)
+    bar.ax.tick_params(labelsize=8)
+    ax.set_title("D  Concentration of degradation or deforestation", loc="left", fontsize=11, fontweight="bold")
     _save(fig, out, "Mapped changes in forest condition | 2020–2024",
           "A–C: first annual transition to each mapped condition. D: area share with either disturbance in 0.05° cells with ≥25% valid coverage.",
           palette, 5)
@@ -109,7 +110,7 @@ def continuity_map(out, panels, grid, regions):
                ("#145537", "Largest retained forest patch")]
     for ax, (title, layer) in zip(axs.flat, panels.items()):
         _coded(ax, np.ma.masked_equal(layer, 0), grid, regions, palette)
-        ax.set_title(title, loc="left", fontsize=10, fontweight="bold")
+        ax.set_title(title, loc="left", fontsize=11, fontweight="bold")
     _save(fig, out, "Continuous mapped forest | 2020 and 2024",
           "Nominal 30 m grain, four side neighbours, minimum patch area 0.5 ha. Colours indicate map components.", palette, 3)
 
@@ -125,7 +126,7 @@ def bottleneck_map(out, layers, valid, grid, regions, panels, cutoff_cells):
     for ax, ((year, definition), routes) in zip(axs.flat, panels.items()):
         values = np.minimum(layers[year], 3)
         _coded(ax, np.ma.masked_where(~valid, values), grid, regions, palette)
-        ax.set_title(f"{year} | {titles[definition]}", loc="left", fontsize=12, fontweight="bold")
+        ax.set_title(f"{year} | {titles[definition]}", loc="left", fontsize=11, fontweight="bold")
         selected = [(w, route) for w, route in routes if w < cutoff_cells]
         if not selected and routes:
             lowest = min(w for w, _ in routes)
@@ -147,11 +148,11 @@ def bottleneck_map(out, layers, valid, grid, regions, panels, cutoff_cells):
     handles.extend(Line2D([], [], marker=marker, color=color, ls="None", label=label) for label, (marker, color)
                    in (("Potential bottleneck", types["between wider components"]), ("Limiting site contact", types["site contact"])))
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.035, 0.068), ncol=3, fontsize=9, frameon=False)
-    fig.suptitle("Where mapped forest connections narrow", x=0.04, ha="left", fontsize=17, fontweight="bold", color="#23313e")
+    fig.suptitle("Where mapped forest connections narrow", x=0.04, ha="left", fontsize=16, fontweight="bold", color="#23313e")
     fig.text(0.04, 0.049, f"Shown: routes for pairs that fail the {cutoff_cells}-cell width test; if none fail, the narrowest pair(s).",
              fontsize=9, color="#37474f")
     fig.text(0.04, 0.031, "Lines and markers show raster measurements. A segment may be shared by several pairs.",
              fontsize=8.5, color="#37474f")
     fig.text(0.04, 0.014, ATTRIBUTION, fontsize=8.5, color="#37474f")
-    fig.savefig(out, dpi=210, bbox_inches="tight", pad_inches=0.16)
+    fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.16)
     plt.close(fig)

@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-11-28T10:36:19+00:00",
+  "run_utc": "2026-11-29T09:12:23+00:00",
   "availability_sha256": "df46d3ae41a1280b151c4bfd8a3515102138323943bb82c8aef76541479d3185",
   "collection": "sentinel-2-c1-l2a",
   "selected_dates": {
@@ -911,6 +911,14 @@
   "native_classes_identical_at_fixed_markers": {
     "strict": true,
     "broad": true
+  },
+  "locator_inset": {
+    "files": [
+      "analytical_envelope_concave_20261125.geojson",
+      "wdpca_working_boundaries_20261128.geojson",
+      "nigeria_adm0_gbopen_20261125.geojson"
+    ],
+    "drawn": true
   },
   "panels": [
     "sentinel2_composite_panels.png",

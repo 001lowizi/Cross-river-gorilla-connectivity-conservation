@@ -295,6 +295,31 @@ def read_tmf_context(folder, points, bounds, support_shape):
     return layers, footprints, receipts
 
 
+def load_locator(bounds):
+    """Boundary-derived locator geometries for the figure inset.
+
+    Uses only the adopted local boundary files; returns ``(None, [])`` when any
+    of them is absent so the figure degrades to a locator-free layout.
+    """
+    boundary = PROJECT / "data/external/boundaries"
+    envelope_file = boundary / "analytical_envelope_concave_20261125.geojson"
+    sites_file = boundary / "wdpca_working_boundaries_20261128.geojson"
+    nigeria_file = boundary / "nigeria_adm0_gbopen_20261125.geojson"
+    files = (envelope_file, sites_file, nigeria_file)
+    if not all(path.is_file() for path in files):
+        return None, []
+    from shapely import union_all
+    from shapely.geometry import shape
+
+    from cross_river_gorilla.tmf_analysis import LANDSCAPE, read_regions
+    regions = read_regions(envelope_file, sites_file)
+    nigeria = union_all([shape(feature["geometry"])
+                         for feature in json.loads(nigeria_file.read_bytes())["features"]])
+    window = transform_bounds(CRS, "EPSG:4326", *bounds, densify_pts=21)
+    return {"nigeria": nigeria, "envelope": regions[LANDSCAPE], "sites": regions, "window": window}, \
+        [path.name for path in files]
+
+
 def composite(args):
     """Only retrieve the four selected spectral bands after the local SCL gate passes."""
     probe_path = args.output / "availability_summary.json"
@@ -358,7 +383,9 @@ def composite(args):
             name: native[2020]["native_square_classes"][name]["native_codes"] ==
                   native[2024]["native_square_classes"][name]["native_codes"] for name in points
         }
-        save_maps(args.output, composites, common, bounds, points, dates, tmf, footprints)
+        locator, locator_files = load_locator(bounds)
+        ledger["locator_inset"] = {"files": locator_files, "drawn": bool(locator)}
+        save_maps(args.output, composites, common, bounds, points, dates, tmf, footprints, locator=locator)
         arrays = {f"{year}_{band}": values for year, result in composites.items() for band, values in result["bands"].items()}
         arrays.update({f"{year}_n_obs": result["n_obs"] for year, result in composites.items()})
         np.savez_compressed(args.cache / "endpoint_composites.npz", **arrays, common=common)

@@ -1,7 +1,7 @@
 {
   "product": "JRC Tropical Moist Forest v1.2025, Annual Change Collection",
-  "run_utc": "2026-11-28T09:17:47+00:00",
-  "source_run_manifest_sha256": "66acb41770d6580697e8e8375aa6a91cbe36687d7cd93096e1958e49c6f4653c",
+  "run_utc": "2026-11-29T09:09:25+00:00",
+  "source_run_manifest_sha256": "75de4ada3462ea82cb1062e810480286456a2ce7b3dd7d24c9cdf03432b3ff9d",
   "endpoints": {
     "2020": {
       "file": "forest_condition_2020.tif",
