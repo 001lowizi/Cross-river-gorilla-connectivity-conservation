@@ -14,6 +14,7 @@ Conservation landscape assessment covering Afi Mountain Wildlife Sanctuary, Afi 
 - [Continuous forest maps](outputs/tmf_v1_2025/continuous_forest_patches.png), [patch metrics](outputs/tmf_v1_2025/patch_metrics.csv) and [shared-patch tests between conservation areas](outputs/tmf_v1_2025/continuous_forest_between_sites.csv)
 - [Methods, literature and limits](docs/jrc_landscape_analysis_report.md) and [source and run manifest](outputs/tmf_v1_2025/run_manifest.json)
 - [Forest-width bottleneck analysis](docs/forest_connectivity_bottleneck_report.md), [persistence by conservation-area pair](outputs/tmf_bottlenecks/pair_persistence.csv) and [bottleneck map](outputs/tmf_bottlenecks/forest_width_bottlenecks.png)
+- [Targeted Sentinel-2 cross-check at Afi River](docs/afi_bottleneck_sentinel2_report.md), [local availability](outputs/afi_bottleneck_sentinel2/availability.csv) and [JRC overlay](outputs/afi_bottleneck_sentinel2/jrc_tmf_overlay.png)
 
 ## Map
 ![Working boundaries and analytical envelope](outputs/maps/working_boundaries_and_envelope.png)
@@ -75,6 +76,22 @@ Use the previously generated JRC endpoint GeoTIFFs and `run_manifest.json` from 
 ```
 
 The tables, map and run manifest are written to `outputs/tmf_bottlenecks/`. See the [width analysis report](docs/forest_connectivity_bottleneck_report.md) for interpretation.
+
+### Reproduce the Afi River Sentinel-2 check
+
+With `$project` and the shared Python 3.10 environment as above, run the local cloud/shadow screen first. This step reads only the small QA windows:
+
+```powershell
+& .\.venv\Scripts\python.exe -B "$project\notebooks\10_afi_bottleneck_sentinel2.py" probe
+```
+
+If a matched set passes the screen, run the spectral comparison. It uses the endpoint JRC GeoTIFFs from step 08. Scan newly downloaded window caches with Microsoft Defender. If the input windows are already cached, add `--offline` to either command.
+
+```powershell
+& .\.venv\Scripts\python.exe -B "$project\notebooks\10_afi_bottleneck_sentinel2.py" composite
+```
+
+See the [Afi River report](docs/afi_bottleneck_sentinel2_report.md) for date selection, product identifiers and visual interpretation. The published outputs are under `outputs/afi_bottleneck_sentinel2/`.
 
 ## Credentials and data
 - Copy `.env.example` to `.env` locally if needed and keep secrets out of Git.
