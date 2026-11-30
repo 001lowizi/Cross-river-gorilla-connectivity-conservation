@@ -39,7 +39,7 @@ Aligned with the guide (Section 15):
 Edit `manuscript/manuscript.md` for every section. After each revision, regenerate the complete `manuscript/manuscript_draft.pdf` from the repository root with Pandoc and Typst on `PATH` (tested with Pandoc 3.14 and Typst 0.15.1):
 
 ```powershell
-pandoc manuscript/manuscript.md --shift-heading-level-by=-1 --pdf-engine=typst -M lang=en-GB -V papersize=a4 -V page-numbering=1 -o manuscript/manuscript_draft.pdf
+pandoc manuscript/manuscript.md --resource-path=manuscript --shift-heading-level-by=-1 --pdf-engine=typst -M lang=en-GB -V papersize=a4 -V page-numbering=1 --fail-if-warnings -o manuscript/manuscript_draft.pdf
 ```
 
 ## Environment

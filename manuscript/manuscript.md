@@ -36,7 +36,19 @@ Bringing disturbance and connection width into the same open-data assessment hel
 
 ## 3. Study Area
 
-*To be drafted.*
+The study area lies in Cross River State, south-eastern Nigeria, at the western end of the transboundary Cross River gorilla landscape (Figure 1). It extends from the Afi forest complex in the west, through the Mbe Mountains, to the Okwangwo Division of Cross River National Park in the east. Okwangwo adjoins Takamanda National Park in Cameroon (Nigeria National Park Service, 2014). The international border therefore marks the eastern limit of the assessment even where the forest landscape continues beyond it.
+
+The four site outlines come from Protected Planet’s World Database on Protected and Conserved Areas (WDPCA; UNEP-WCMC & IUCN, 2026). The records retrieved in November 2026 cite source material updated in 2006 for Afi Mountain, Afi River and Mbe, and in 1990 for the park. These are provisional working polygons, neither newly surveyed for this study nor independently verified as legal boundaries. We report GIS areas of the sites and envelope in WGS 84 / UTM zone 32N (EPSG:32632), separately from area estimates in published descriptions.
+
+![Working conservation areas and intervening matrix. The solid red line marks the adopted analytical envelope; the dashed line shows the convex alternative. Triangles mark pilot sampling locations. Site outlines: UNEP-WCMC and IUCN (2026); Nigeria outline: geoBoundaries gbOpen, NGA-ADM0-39225661 (CC BY 4.0).](../outputs/maps/working_boundaries_and_envelope.png)
+
+Afi Mountain Wildlife Sanctuary contains lowland and submontane forest below steep, rocky peaks, with farms adjoining parts of its boundary (Dunn et al., 2014). Oates et al. (2007) describe its establishment in 2000 in roughly 100 km² of the north-western part of the 380 km² Afi River Forest Reserve. The working map shows two adjoining polygons: 103.9 km² for the sanctuary and 309.9 km² for the reserve. Keeping them separate distinguishes the forest on Afi Mountain from the reserve lands extending east towards Mbe. The available records do not establish whether the reserve’s legal perimeter has changed.
+
+Between Afi River and the park, the Mbe Mountains Community Wildlife Sanctuary encompasses forested ridges and valleys. Dunn et al. (2014) describe about 85 km² of forest traditionally owned by nine communities and managed through the Conservation Association of the Mbe Mountains. WDPCA lists Mbe as a community forest; its polygon measures 86.0 km². Nigeria (2023) reports that a boundary survey was completed and the map lodged with the state government. The lodged map was unavailable for comparison with the working polygon, and the survey’s lodgement alone does not establish the sanctuary’s present legal status.
+
+The Okon River separates Mbe from Okwangwo, the northern of the park’s two non-contiguous divisions. The southern Oban Division lies outside the study area. Dunn et al. (2014) describe a progression in Okwangwo from lowland forest in the river valleys to submontane and montane forest towards the Obudu Plateau, and give the division an area of 640 km². The Nigeria National Park Service (2014) gives approximately 1,000 km². The available records do not resolve this discrepancy. The northern component of the working park polygon measures 606.9 km², of which 586.0 km² lies inside the Nigerian analytical envelope and defines the Okwangwo reporting area.
+
+The 1,302.0 km² analytical envelope follows a concave outline around the four working sites, retains the gaps among them and is clipped to Nigeria using the geoBoundaries gbOpen national outline (Runfola et al., 2020). The 216.2 km² inside the envelope but outside the four site polygons constitutes the intervening matrix. It includes land between sites as well as areas enclosed by, but excluded from, the Okwangwo polygon. The matrix can contain forest as well as clearings: it is defined by location, not vegetation. Retaining it allows a forest patch to extend across a management boundary rather than appear to end there. The envelope fixes the spatial extent of the 2020–2024 comparison; it is not an officially designated wildlife corridor.
 
 ## 4. Data and Methods
 
@@ -64,7 +76,7 @@ Bringing disturbance and connection width into the same open-data assessment hel
 
 ## 10. References
 
-*Placeholder for the full manuscript bibliography. Only works cited in the Introduction are listed here.*
+*Working bibliography for the sections drafted to date.*
 
 Alvarez-Estape, M., Pawar, H., Fontsere, C., Trujillo, A. E., Gunson, J. L., Bergl, R. A., Bermejo, M., Linder, J. M., McFarland, K., Oates, J. F., Sunderland-Groves, J. L., Orkin, J., Higham, J. P., Viaud-Martinez, K. A., Lizano, E., & Marques-Bonet, T. (2023). [Past connectivity but recent inbreeding in Cross River gorillas determined using whole genomes from single hairs](https://doi.org/10.3390/genes14030743). *Genes*, 14(3), 743.
 
@@ -82,6 +94,14 @@ Imong, I., Robbins, M. M., Mundry, R., Bergl, R., & Kühl, H. S. (2014). [Inform
 
 Nigeria. (2023). [*Gorilla Agreement national report: Reporting format for the implementation of the Agreement’s action plans*](https://www.cms.int/dugong/sites/default/files/document/Nigeria%20National%20Report%20-%20MOP4.pdf) [Nigeria, MOP4]. Convention on Migratory Species.
 
+Nigeria National Park Service. (2014). [*Cross River National Park*](https://nigeriaparkservice.gov.ng/blog/2014/08/12/cross-river-national-park/).
+
+Oates, J. F., Sunderland-Groves, J., Bergl, R., Dunn, A., Nicholas, A., Takang, E., Omeni, F., Imong, I., Fotso, R., Nkembi, L., & Williamson, E. A. (Eds.). (2007). [*Regional action plan for the conservation of the Cross River gorilla (Gorilla gorilla diehli)*](https://dspace.stir.ac.uk/handle/1893/2809). IUCN/SSC Primate Specialist Group and Conservation International.
+
+Runfola, D., Anderson, A., Baier, H., Crittenden, M., Dowker, E., Fuhrig, S., Goodman, S., Grimsley, G., Layko, R., Melville, G., Mulder, M., Oberman, R., Panganiban, J., Peck, A., Seitz, L., Shea, S., Slevin, H., Youngerman, R., & Hobbs, L. (2020). [geoBoundaries: A global database of political administrative boundaries](https://doi.org/10.1371/journal.pone.0231866). *PLOS ONE*, 15(4), e0231866.
+
 Sawyer, S. C., & Brashares, J. S. (2013). [Applying resource selection functions at multiple scales to prioritize habitat use by the endangered Cross River gorilla](https://doi.org/10.1111/ddi.12046). *Diversity and Distributions*, 19(8), 943–954.
+
+UNEP-WCMC & IUCN. (2026). [*Protected Planet: The World Database on Protected and Conserved Areas (WDPCA)*](https://data-gis.unep-wcmc.org/server/rest/services/ProtectedSites/The_World_Database_of_Protected_Areas/MapServer/1) [Polygon data set; records accessed November 2026].
 
 Vancutsem, C., Achard, F., Pekel, J.-F., Vieilledent, G., Carboni, S., Simonetti, D., Gallego, J., Aragão, L. E. O. C., & Nasi, R. (2021). [Long-term (1990–2019) monitoring of forest cover changes in the humid tropics](https://doi.org/10.1126/sciadv.abe1603). *Science Advances*, 7(10), eabe1603.
