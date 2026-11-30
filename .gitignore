@@ -61,6 +61,7 @@ data/external/boundaries/pilot_sample_points_*.geojson
 outputs/*
 !outputs/*/
 
-# Manuscript build artifacts (if added later)
+# Publish the current manuscript PDF; keep other manuscript exports local.
 manuscript/**/*.pdf
+!/manuscript/manuscript_draft.pdf
 manuscript/**/*.docx
