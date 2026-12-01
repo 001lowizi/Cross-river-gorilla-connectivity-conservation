@@ -118,7 +118,90 @@ Tables, maps, manifests, the national outline and boundary audit are public. Red
 
 ## 5. Results
 
-*To be drafted.*
+### 5.1 Forest condition, 2020–2024
+
+Across the Nigerian analytical envelope, mapped undisturbed tropical moist forest (TMF) declined from 112,845.12 ha (86.60%) in 2020 to 109,165.80 ha (83.78%) in 2024, a decrease of 3,679.32 ha or 2.82 percentage points. Mapped degraded TMF increased from 10,094.94 ha (7.75%) to 12,925.51 ha (9.92%), a gain of 2,830.56 ha or 2.17 percentage points. Both percentages use the same 130,302.35 ha of common valid support (1,466,111 cells). Deforested land increased from 3,283.35 to 3,773.07 ha, and mapped forest regrowth increased from 515.97 to 1,000.39 ha. These are net differences in the areas of mapped states; the area entering a state during the interval can differ from its net change (Figure 2).
+
+Undisturbed TMF declined in every successive annual layer: 86.60%, 85.95%, 85.52%, 84.96% and 83.78%. Degraded TMF increased at every step. These five annual assignments come from the same retrospective JRC release, which incorporates observations through 2025. The combined share of undisturbed and degraded forest fell from 94.35% to 93.70% (0.65 percentage points). Adding regrowth to the forest total left the direction of endpoint change unchanged, but reduced the difference to 0.28 percentage points (94.75% to 94.47%). The official and mirror endpoint grids agreed cell for cell inside the envelope. The preliminary unweighted accounting and the final area-weighted accounting gave the same endpoint shares for undisturbed and degraded forest at two decimal places.
+
+All four sites and the intervening matrix had a smaller undisturbed share and a larger degraded share in 2024 (Table 1). The matrix had the largest decrease in undisturbed share, 5.59 percentage points, and the largest increase in degraded share, 4.08 points. Among the four sites, Afi River had the largest decrease in undisturbed area (1,508.93 ha) and in its share of valid area (4.87 percentage points). Afi Mountain had the lowest undisturbed share at both endpoints, while Okwangwo had the highest and the smallest decrease (0.83 percentage points).
+
+| Reporting area       |           2020 U |           2024 U |          2020 D |          2024 D |
+|:---------------------|-----------------:|-----------------:|----------------:|----------------:|
+| Full envelope        |  112,845 (86.60) |  109,166 (83.78) |   10,095 (7.75) |   12,926 (9.92) |
+| Afi Mountain         |    6,834 (65.73) |    6,541 (62.91) |   1,585 (15.25) |   1,833 (17.63) |
+| Afi River            |   26,664 (85.97) |   25,155 (81.11) |   3,342 (10.77) |   4,482 (14.45) |
+| Mbe Mountains        |    8,119 (94.35) |    7,937 (92.24) |      387 (4.49) |      546 (6.34) |
+| Okwangwo             |   55,580 (94.78) |   55,095 (93.95) |    1,473 (2.51) |    1,875 (3.20) |
+| Intervening matrix   |   15,648 (72.30) |   14,438 (66.71) |   3,308 (15.28) |   4,191 (19.36) |
+
+: Mapped undisturbed (U) and degraded (D) TMF at the two endpoints. Entries give area rounded to the nearest hectare, followed by percentage of the reporting unit’s common valid area (Table 2). Differences in the text were calculated before rounding.
+
+![Mapped tropical moist forest condition in 2020 and 2024 across the Nigerian analytical envelope. Panels show the six annual classes on common valid support at nominal 30 m resolution (EPSG:4326). Outlines are provisional reporting boundaries. The panels show assignments from one retrospective release, not independently classified snapshots. Source: EC JRC, TMF v1.2025 (Vancutsem et al., 2021); site outlines: UNEP-WCMC and IUCN.](../outputs/tmf_v1_2025/forest_condition_2020_2024.png)
+
+### 5.2 Forest disturbance and transitions
+
+Across the four adjacent-year comparisons, 43,104 distinct cells had at least one mapped degradation or deforestation transition. These cells covered 3,830.85 ha, or 2.94% of the envelope’s common valid area, giving **3,831 ha** to the nearest hectare (Table 2). Degradation from undisturbed to degraded TMF accounted for 33,527 distinct cells (2,979.69 ha). Deforestation from undisturbed forest, degraded forest or regrowth accounted for 9,602 distinct cells (853.38 ha). Twenty-five cells experienced both transition types. Summing the annual entries for degradation and deforestation gives 43,129 cell-transitions and 3,833.07 ha of accumulated transition area. The smaller combined footprint counts a cell only once, even if it enters both categories, and does not measure net forest loss.
+
+The summed degradation and deforestation transition areas were 933.54 ha in 2020–2021, 588.19 ha in 2021–2022, 732.84 ha in 2022–2023 and 1,578.49 ha in 2023–2024. The last interval had the largest area of both mapped degradation (1,191.61 ha) and mapped deforestation (386.88 ha). Separately, over the study period, 363.66 ha entered regrowth from the deforested class and 126.19 ha entered regrowth from other land cover. Neither regrowth transition was recorded in the 2023–2024 comparison. The two intervals involving 2023 use the same-release Epoch mirror layer. It passed catalogue, checksum and grid checks; no direct 2023 JRC file was available for pixel-level comparison. Transition years identify the later map in each comparison, rather than the date of an event on the ground.
+
+Afi River had the largest affected area (1,550.44 ha), while the intervening matrix had the largest affected share of its own valid area (5.94%). Together they accounted for 74.02% of the envelope’s affected area. Okwangwo had the lowest affected share (0.85%), despite having more affected hectares than Afi Mountain or Mbe Mountains. The spatial concentration map (Figure 3D) shows several high-share squares in the west and north-central part of the envelope. Among the ranked squares, the highest share was 8.72% of valid area (190.96 ha) in the square with its south-west corner at 9.05° E, 6.35° N. The largest affected area in a ranked square was 249.77 ha (8.17% of its valid area), farther west at 8.85° E, 6.20° N.
+
+| Reporting area             |         Valid ha |   Affected cells |     Affected ha |       Share (%) |
+|:---------------------------|-----------------:|-----------------:|----------------:|----------------:|
+| Full envelope              |       130,302.35 |           43,104 |        3,830.85 |            2.94 |
+| Afi Mountain               |        10,396.91 |            3,486 |          309.78 |            2.98 |
+| Afi River                  |        31,014.73 |           17,444 |        1,550.44 |            5.00 |
+| Mbe Mountains              |         8,604.41 |            2,074 |          184.32 |            2.14 |
+| Okwangwo                   |        58,642.38 |            5,639 |          501.12 |            0.85 |
+| Intervening matrix         |        21,643.92 |           14,461 |        1,285.19 |            5.94 |
+
+: Distinct cells affected by mapped degradation or deforestation between 2020 and 2024. Affected share is the unique affected area divided by the common valid area in the same reporting unit, expressed as a percentage.
+
+![Mapped changes in forest condition within the Nigerian analytical envelope, 2020–2024. A–C show the first mapped transition per cell from undisturbed to degraded forest, from forest or regrowth to deforested land, and from deforested land to regrowth, respectively. Colours indicate the later annual layer (2021–2024). D shows the share of valid area with either mapped disturbance in 0.05° squares with at least 25% valid coverage. The map does not date individual events. Source: EC JRC, TMF v1.2025 (Vancutsem et al., 2021); site outlines: UNEP-WCMC and IUCN.](../outputs/tmf_v1_2025/disturbance_and_regrowth.png)
+
+### 5.3 Forest patch configuration
+
+In the principal comparison (undisturbed plus degraded forest, nominal 30 m grain, four side neighbours and patches of at least 0.5 ha), the envelope contained 130 retained patches in 2020 and 149 in 2024. Mean patch area declined from 944.9 to 818.6 ha, and total retained patch area fell from 122,835 to 121,964 ha. The largest patch declined from 94.08% to 93.39% of valid landscape area, a decrease of 0.69 percentage points. It still represented 99.77% of retained forest area in 2024, a different denominator. Internal edge density increased from 16.05 to 19.89 m per valid hectare, and effective mesh size fell from 115,322 to 113,640 ha. Figure 4 shows the mapped extent of the largest and other retained patches under the two principal forest definitions.
+
+The separately clipped site and matrix summaries all showed higher edge density and a smaller largest-patch share of valid area in the main comparison. Afi River had the largest edge-density increase, from 14.71 to 22.69 m per valid hectare. In the matrix, edge density rose from 37.83 to 44.83 m per valid hectare and patch count increased from 116 to 126. Its largest patch occupied 18.25% of valid area in 2020 and 17.89% in 2024, compared with 96.63% and 95.39%, respectively, for Afi River. These percentages describe patches labelled within each reporting unit, separately from the full-envelope calculation.
+
+Across all 36 paired full-envelope settings, edge density increased and both effective mesh size and the largest patch’s share of valid area declined. Under the broad forest definition, edge density rose by 0.83–4.03 m per valid hectare and the largest patch’s share of valid area fell by 0.40–0.69 percentage points across the grain, neighbourhood and minimum-area settings. By contrast, the largest patch’s share of *retained forest* increased in seven of the 36 settings. Patch count rose in 32 settings, remained unchanged in two and fell in two. For example, with four side neighbours at 30 m and a 5 ha minimum, the broad definition gave 12 patches in both years, while the definition including regrowth gave 12 in 2020 and eight in 2024. The ranges describe sensitivity to analytical settings, not confidence intervals.
+
+![Continuous mapped forest patches in the Nigerian analytical envelope in 2020 and 2024. Panels distinguish the largest retained patch from other retained patches for undisturbed TMF alone and for undisturbed plus degraded TMF, at nominal 30 m grain with four side neighbours and a 0.5 ha minimum. Colours distinguish mapped components, not the width or use of a connection. Source: EC JRC, TMF v1.2025 (Vancutsem et al., 2021); site outlines: UNEP-WCMC and IUCN.](../outputs/tmf_v1_2025/continuous_forest_patches.png)
+
+### 5.4 Structural connectivity and candidate bottlenecks
+
+All six site pairs met the one-cell continuity criterion in both 2020 and 2024, with and without degraded forest (Table 3). Each pair also shared a retained full-envelope patch at both endpoints in all 36 patch settings. The binary result concealed differences in the area connected: under the native-grid patch setting with four neighbours and a 0.5 ha minimum, the share of Afi Mountain’s retained forest in components shared with Mbe or with Okwangwo was the same for the two pairings. It was 20.94% in 2020 and 20.88% in 2024 for undisturbed forest alone, compared with 98.93% and 98.89% when degraded forest was included.
+
+Maximum supported square clearance declined for five of six pairs using undisturbed forest alone and for all six when degraded forest was included. Afi River–Okwangwo was the only unchanged undisturbed-only pair, at 13 cells. The largest absolute reduction under that definition was 48 cells for Mbe–Okwangwo; when degraded forest was included, the largest reductions were 24 cells each for Afi River–Mbe and Afi River–Okwangwo. Afi Mountain–Mbe and Afi Mountain–Okwangwo had the greatest proportional reductions under both definitions and the smallest remaining maxima in 2024. Each fell from three to one cell (approximately 89.4 to 29.8 m) on undisturbed forest alone and from 15 to seven cells (approximately 447.0 to 208.6 m) including degraded forest. At 17 cells (approximately 507 m), one pair persisted in 2024 on undisturbed forest alone, compared with four when degraded forest was included. At 35 cells (approximately 1.04 km), only Mbe–Okwangwo still passed in 2024 under either definition.
+
+| Conservation-area pair  | 2020 U | 2024 U | 2020 U+D | 2024 U+D |
+|:------------------------|-------:|-------:|---------:|---------:|
+| Afi Mountain–Afi River  |     17 |      9 |       31 |       23 |
+| Afi Mountain–Mbe        |      3 |      1 |       15 |        7 |
+| Afi Mountain–Okwangwo   |      3 |      1 |       15 |        7 |
+| Afi River–Mbe           |     25 |     13 |       55 |       31 |
+| Afi River–Okwangwo      |     13 |     13 |       55 |       31 |
+| Mbe–Okwangwo            |    105 |     57 |      131 |      119 |
+
+: Maximum supported square side in native JRC cells for each pair and endpoint. U includes only undisturbed forest; U+D includes undisturbed and degraded forest. Values are odd-cell raster clearance measures (approximately 29.8 m per cell), not field-measured corridor widths.
+
+In 2024 the representative undisturbed-only routes from Afi Mountain to Mbe and Okwangwo shared one candidate limiting section within the Afi River working polygon, centred at 9.027125° E, 6.239204° N (Figure 5). When degraded forest was included, the shared candidate was about 60 m east, at 9.027664° E and the same latitude. Both pairs passed at seven cells under that definition and failed at nine. The corresponding 2020 undisturbed-only routes each had seven limiting runs farther north; under the broader definition the two routes shared a limiting run centred at 9.047068° E, 6.297954° N. These 2020 centres fell outside the Sentinel-2 window, so the endpoint comparison did not trace the width of the same strip. Mbe–Okwangwo had the widest maxima at both endpoints. Its representative route was limited at the Mbe contact in both years and under both forest definitions. Allowing observed forest outside the envelope to contribute to clearance did not alter any scheduled pair result or restore any pair at its next failing width.
+
+![Representative routes and limiting sections within the Nigerian analytical envelope, by forest definition and endpoint (2020 and 2024). The panels show routes at their maximum supported square clearance for pairs failing the 35-cell test. Circles indicate limiting runs between wider components and diamonds indicate limiting site contacts; several pairs can share a marker. These are raster diagnostics, not surveyed bottlenecks or observed wildlife routes. Source: EC JRC, TMF v1.2025 (Vancutsem et al., 2021); site outlines: UNEP-WCMC and IUCN.](../outputs/tmf_bottlenecks/forest_width_bottlenecks.png)
+
+### 5.5 Targeted Sentinel-2 cross-check
+
+The local screen retained 10 of 12 January–February acquisitions in 2020 and nine of 12 in 2024 as eligible. The matched dates used were 5 and 20 January and 4 and 19 February 2020, paired respectively with 4 and 19 January and 3 and 18 February 2024. Before reflectance masking, buffered scene-classification coverage was 100% of the central 600 m square on every selected date. It was 100% of the full window except on 19 February 2020, when it was 99.35%. For the final reflectance composites, 101,734 pixels had four usable observations in 2020 and 666 had three; all 102,400 pixels had four in 2024. Thus every 10 m pixel in the 3.2 km window, including all 3,600 in the core, met the common requirement of at least three observations in each year. The stricter buffered mask also retained 100% common support.
+
+![Matched January–February 2020 and 2024 Sentinel-2 composites for the 3.2 × 3.2 km Afi River window. True-colour and colour-infrared panels use identical stretches at 10 m (EPSG:32632). The insets locate the window, and marker positions are fixed at the 2024 JRC candidates. The 19 February 2020 acquisition retains thin haze; 3 February 2024 has low contrast. Contains modified Copernicus Sentinel-2 data (2020, 2024).](../outputs/afi_bottleneck_sentinel2/sentinel2_composite_panels.png)
+
+The true-colour and colour-infrared panels (Figure 6) show textured vegetation around both candidate markers in both years. A pale, winding opening approaches from the north-west and bends south-west of the markers. A thinner linear feature extends east from the bend, just north of the markers. Both were visible in individual 4 February 2020 and 4 January 2024 acquisitions as well as in the composites. In the detailed overlay (Figure 7), the stronger western opening largely coincided with JRC cells mapped as degraded or deforested. Several degraded cells nearer the markers still appeared vegetated at 10 m, and the narrower line was only partly resolved by the 30 m class grid. No broad clearing across the markers was visible in either endpoint composite.
+
+![Afi River detail, 2020 and 2024. The central 1.2 km view compares 10 m Sentinel-2 colour infrared with nominal 30 m JRC classes aligned for display. The outlines show the fixed 2024 candidate footprints: one native cell for undisturbed forest and a seven-by-seven square when degraded forest is included. Resampling does not add detail to the JRC classes; the comparison is visual, not an accuracy assessment. Source: EC JRC, TMF v1.2025; contains modified Copernicus Sentinel-2 data (2020, 2024).](../outputs/afi_bottleneck_sentinel2/jrc_tmf_overlay.png)
+
+Both marker centres were mapped as undisturbed by JRC in both years. The entire fixed 7 × 7 native square at the candidate including degraded forest retained the same class pattern: 43 cells mapped as undisturbed and six as degraded. The 10 m comparison therefore corroborated the presence of nearby openings but did not corroborate physical narrowing at the fixed markers or establish whether a one-cell JRC connection was continuous on the ground. Thin haze from the 19 February 2020 acquisition remained visible, and the 3 February 2024 acquisition had low contrast. The spatial resolutions and January–February sampling limit comparison with annual JRC assignments. This targeted visual check provided no independent accuracy estimate.
 
 ## 6. Discussion
 
