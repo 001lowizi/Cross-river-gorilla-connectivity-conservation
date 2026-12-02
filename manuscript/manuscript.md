@@ -2,7 +2,7 @@
 
 ## 1. Abstract
 
-*To be drafted.*
+Forest area alone can conceal changes in condition and continuity. We assessed the Nigerian Cross River gorilla landscape from 2020 to 2024 across Afi Mountain, Afi River Forest Reserve, the Mbe Mountains, Okwangwo and the intervening matrix. Using one retrospective release of the European Commission Joint Research Centre (JRC) Tropical Moist Forest (TMF) Annual Change Collection (v1.2025), we compared forest classes and transitions on common valid support, tested patch metrics across forest definitions and spatial settings, and measured pairwise raster square clearance. A targeted 10 m Sentinel-2 comparison examined candidate limiting sections. Mapped undisturbed TMF declined from 86.60% of the common valid area in 2020 to 83.78% in 2024, while degraded TMF increased from 7.75% to 9.92%. The unique footprint of mapped degradation or deforestation covered 3,830.85 ha (43,104 distinct cells), or 2.94% of the common valid area. Across the tested landscape-wide patch settings, edge density increased while effective mesh size and the largest patch’s share of valid area declined. All six site pairs retained one-cell continuity at both endpoints under both forest definitions. Maximum supported square clearance declined for five of six pairs using undisturbed forest alone and for all six when degraded forest was included. Afi Mountain–Mbe and Afi Mountain–Okwangwo had the smallest 2024 clearances and greatest proportional declines. The Sentinel-2 imagery did not establish physical narrowing at the fixed markers or independently validate the JRC classification. This reproducible open-data assessment provides a baseline for monitoring forest condition and structural continuity and helps direct field investigation. It does not establish gorilla movement or habitat use.
 
 ## 2. Introduction
 
@@ -265,7 +265,15 @@ Further work could combine field verification of candidate and alternative conne
 
 ## 9. Conclusion
 
-*To be drafted.*
+Across the common valid area of the Nigerian study envelope, the share mapped as undisturbed tropical moist forest (TMF) fell from 86.60% in 2020 to 83.78% in 2024, while the degraded share rose from 7.75% to 9.92%. The combined forest share changed less than the undisturbed share, showing how a single forest total can obscure a shift in mapped condition. At least one mapped degradation or deforestation transition was recorded in 43,104 distinct cells covering 3,830.85 ha, or 2.94% of the common valid area. This footprint counts each affected cell once and does not measure net forest loss. Afi River Forest Reserve had the largest affected area, and the intervening matrix had the largest affected share of its valid area. Together they accounted for 74.02% of the footprint. Okwangwo had the smallest affected share, although it had more affected hectares than Afi Mountain or Mbe.
+
+Across all 36 paired full-envelope patch settings, edge density rose, the largest patch occupied a smaller share of the valid landscape area, and effective mesh size declined. Patch count did not change consistently across settings. The agreement among the other measures shows that the direction of the mapped pattern did not depend on a single combination of forest definition, grain, neighbourhood or minimum patch area.
+
+All six site pairs retained one-cell continuity at both endpoints under both forest definitions. Nevertheless, maximum supported square clearance declined for five pairs using only undisturbed forest and for all six when degraded forest was included. Afi Mountain–Mbe and Afi Mountain–Okwangwo had the greatest proportional reductions and the smallest clearances in 2024. Their representative routes shared a candidate limiting section in Afi River Forest Reserve under each forest definition. These clearances describe the arrangement of qualifying raster cells; they do not measure physical corridor widths or establish use by gorillas.
+
+The targeted Sentinel-2 comparison showed nearby openings in both years. The imagery covered the 2024 candidate locations in both years, while the representative 2020 limiting centres fell outside that window. It did not establish physical narrowing at the fixed markers or independently validate the JRC classification.
+
+The assessment provides a reproducible, open-data baseline for recent forest condition, disturbance and structural continuity across Afi Mountain, Afi River, the Mbe Mountains, Okwangwo and the intervening landscape. Continued monitoring with comparable inputs and field inspection of candidate and alternative links would help determine which mapped constraints persist and how they relate to forest continuity on the ground.
 
 ## 10. References
 
