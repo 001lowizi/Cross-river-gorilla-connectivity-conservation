@@ -277,8 +277,6 @@ The assessment provides a reproducible, open-data baseline for recent forest con
 
 ## 10. References
 
-*Working bibliography for the sections drafted to date.*
-
 Alvarez-Estape, M., Pawar, H., Fontsere, C., Trujillo, A. E., Gunson, J. L., Bergl, R. A., Bermejo, M., Linder, J. M., McFarland, K., Oates, J. F., Sunderland-Groves, J. L., Orkin, J., Higham, J. P., Viaud-Martinez, K. A., Lizano, E., & Marques-Bonet, T. (2023). [Past connectivity but recent inbreeding in Cross River gorillas determined using whole genomes from single hairs](https://doi.org/10.3390/genes14030743). *Genes*, 14(3), 743.
 
 Bergl, R. A., Warren, Y., Nicholas, A., Dunn, A., Imong, I., Sunderland-Groves, J. L., & Oates, J. F. (2012). [Remote sensing analysis reveals habitat, dispersal corridors and expanded distribution for the Critically Endangered Cross River gorilla *Gorilla gorilla diehli*](https://doi.org/10.1017/S0030605310001857). *Oryx*, 46(2), 278–289.
