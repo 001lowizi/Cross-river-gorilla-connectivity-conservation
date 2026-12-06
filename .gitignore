@@ -63,5 +63,5 @@ outputs/*
 
 # Publish the current manuscript PDF; keep other manuscript exports local.
 manuscript/**/*.pdf
-!/manuscript/manuscript_draft.pdf
+!/manuscript/Cross_River_Gorilla_Research_Manuscript_Louis_Obam.pdf
 manuscript/**/*.docx

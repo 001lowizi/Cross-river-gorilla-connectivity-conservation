@@ -15,7 +15,7 @@ Conservation landscape assessment covering Afi Mountain Wildlife Sanctuary, Afi 
 - [Methods, literature and limits](docs/jrc_landscape_analysis_report.md) and [source and run manifest](outputs/tmf_v1_2025/run_manifest.json)
 - [Forest-width bottleneck analysis](docs/forest_connectivity_bottleneck_report.md), [persistence by conservation-area pair](outputs/tmf_bottlenecks/pair_persistence.csv) and [bottleneck map](outputs/tmf_bottlenecks/forest_width_bottlenecks.png)
 - [Targeted Sentinel-2 cross-check at Afi River](docs/afi_bottleneck_sentinel2_report.md), [local availability](outputs/afi_bottleneck_sentinel2/availability.csv), [composite panels with locator inset](outputs/afi_bottleneck_sentinel2/sentinel2_composite_panels.png) and [JRC overlay](outputs/afi_bottleneck_sentinel2/jrc_tmf_overlay.png)
-- [Manuscript draft](manuscript/manuscript.md) · [PDF](manuscript/manuscript_draft.pdf) · [Introduction source check](docs/manuscript_introduction_source_check.md) · [Manuscript outline and figure plan](docs/manuscript_outline.md)
+- [Manuscript draft](manuscript/manuscript.md) · [PDF](manuscript/Cross_River_Gorilla_Research_Manuscript_Louis_Obam.pdf) · [Introduction source check](docs/manuscript_introduction_source_check.md) · [Manuscript outline and figure plan](docs/manuscript_outline.md)
 
 ## Map
 ![Working boundaries and analytical envelope](outputs/maps/working_boundaries_and_envelope.png)
@@ -36,10 +36,10 @@ Aligned with the guide (Section 15):
 
 ## Manuscript editing
 
-Edit `manuscript/manuscript.md` for every section. After each revision, regenerate the complete `manuscript/manuscript_draft.pdf` from the repository root with Pandoc and Typst on `PATH` (tested with Pandoc 3.14 and Typst 0.15.1):
+Edit `manuscript/manuscript.md` for every section. After each revision, regenerate the complete `manuscript/Cross_River_Gorilla_Research_Manuscript_Louis_Obam.pdf` from the repository root with Pandoc and Typst on `PATH` (tested with Pandoc 3.14 and Typst 0.15.1):
 
 ```powershell
-pandoc manuscript/manuscript.md --resource-path=manuscript --shift-heading-level-by=-1 --pdf-engine=typst -M lang=en-GB -V papersize=a4 -V page-numbering=1 --fail-if-warnings -o manuscript/manuscript_draft.pdf
+pandoc manuscript/manuscript.md --resource-path=manuscript --shift-heading-level-by=-1 --pdf-engine=typst -M lang=en-GB -V papersize=a4 -V page-numbering=1 --fail-if-warnings -o manuscript/Cross_River_Gorilla_Research_Manuscript_Louis_Obam.pdf
 ```
 
 ## Environment
