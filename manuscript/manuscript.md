@@ -1,8 +1,5 @@
 # Tropical Moist Forest Condition, Disturbance and Structural Connectivity across the Nigerian Cross River Gorilla Landscape, 2020–2024: An Open Satellite-Data Assessment
 
-**Louis Obam, Manasseh Chinagorom Maduka,**\
-**Iteogu Adanna May, and Nwokocha Chiedozie Clinton**
-
 ## 1. Abstract
 
 Forest area alone can conceal changes in condition and continuity. We assessed the Nigerian Cross River gorilla landscape from 2020 to 2024 across Afi Mountain, Afi River Forest Reserve, the Mbe Mountains, Okwangwo and the intervening matrix. Using one retrospective release of the European Commission Joint Research Centre (JRC) Tropical Moist Forest (TMF) Annual Change Collection (v1.2025), we compared forest classes and transitions on common valid support, tested patch metrics across forest definitions and spatial settings, and measured pairwise raster square clearance. A targeted 10 m Sentinel-2 comparison examined candidate limiting sections. Mapped undisturbed TMF declined from 86.60% of the common valid area in 2020 to 83.78% in 2024, while degraded TMF increased from 7.75% to 9.92%. The unique footprint of mapped degradation or deforestation covered 3,830.85 ha (43,104 distinct cells), or 2.94% of the common valid area. Across the tested landscape-wide patch settings, edge density increased while effective mesh size and the largest patch’s share of valid area declined. All six site pairs retained one-cell continuity at both endpoints under both forest definitions. Maximum supported square clearance declined for five of six pairs using undisturbed forest alone and for all six when degraded forest was included. Afi Mountain–Mbe and Afi Mountain–Okwangwo had the smallest 2024 clearances and greatest proportional declines. The Sentinel-2 imagery did not establish physical narrowing at the fixed markers or independently validate the JRC classification. This reproducible open-data assessment provides a baseline for monitoring forest condition and structural continuity and helps direct field investigation. It does not establish gorilla movement or habitat use.
@@ -282,7 +279,7 @@ The assessment provides a reproducible, open-data baseline for recent forest con
 
 The authors give all glory and thanks to God Almighty for His grace, strength and guidance throughout the course of this research. The authors sincerely appreciate **Mr. and Mrs. Obam** for their continuous support, encouragement and prayers.
 
-Special appreciation is extended to **Dr. Jude Steven Ejepu** for his academic guidance, valuable feedback and constructive recommendations towards strengthening the scientific quality of this research. The authors also appreciate **Manasseh Chinagorom Maduka**, **Iteogu Adanna May** and **Nwokocha Chiedozie Clinton** for their respective contributions to the review of the research findings, literature, maps and manuscript. The authors acknowledge the European Commission Joint Research Centre for the Tropical Moist Forest dataset and the Copernicus programme for the Sentinel-2 imagery. Finally, the authors sincerely appreciate everyone who contributed directly or indirectly to the successful completion of this research.
+Special appreciation is extended to **Dr. Jude Steven Ejepu** for his academic guidance, valuable feedback and constructive recommendations towards strengthening the scientific quality of this research. The authors also appreciate **Manasseh Chinagorom Maduka**, **Iteogu Adanna May**, **Nwokocha Chiedozie Clinton** and **Ms. Edna Eseohe Oseghale** for their respective contributions to the review of the research findings, literature, maps, manuscript and documentation of the analytical workflow. The authors acknowledge the European Commission Joint Research Centre for the Tropical Moist Forest dataset and the Copernicus programme for the Sentinel-2 imagery. Finally, the authors sincerely appreciate everyone who contributed directly or indirectly to the successful completion of this research.
 
 ## Competing Interests
 
@@ -297,6 +294,8 @@ The authors declare that they have no competing interests.
 **Iteogu Adanna May:** Verification of citations, review of comparisons with previous studies, and revision of the Discussion and Conservation Implications sections.
 
 **Nwokocha Chiedozie Clinton:** Assistance with reviewing the study boundaries, maps and figure captions, particularly the distinction between mapped structural forest connections and actual gorilla movement.
+
+**Ms. Edna Eseohe Oseghale:** Review of the reproducibility of the satellite-data workflow, including checks of the dataset versions, required inputs and processing steps documented in the Methods and repository.
 
 **Dr. Jude Steven Ejepu (supervisor):** Scientific review of the research methodology, interpretation of geospatial results, critical revision of the manuscript, and recommendations for improving its scientific contribution.
 
