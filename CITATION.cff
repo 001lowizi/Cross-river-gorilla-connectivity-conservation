@@ -5,6 +5,9 @@ type: software
 authors:
   - family-names: "Obam"
     given-names: "Louis"
+version: "v1.0.0"
+date-released: "2026-12-07"
+doi: "10.5281/zenodo.24922600"
 license: MIT
 repository-code: "https://github.com/001lowizi/Cross-river-gorilla-connectivity-conservation"
 abstract: >-

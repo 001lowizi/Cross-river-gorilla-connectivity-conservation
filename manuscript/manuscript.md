@@ -305,6 +305,10 @@ All authors reviewed and approved the final version of the manuscript.
 
 This study analysed existing satellite imagery and spatial datasets. It involved no human participants, animal handling, or biological sampling. Participant consent was not applicable.
 
+## Code Availability
+
+The original Python source code and analytical workflows supporting this study are publicly available on [GitHub](https://github.com/001lowizi/Cross-river-gorilla-connectivity-conservation) and archived on Zenodo ([https://doi.org/10.5281/zenodo.24922600](https://doi.org/10.5281/zenodo.24922600)). The original Python code is distributed under the MIT License.
+
 ## 10. References
 
 Alvarez-Estape, M., Pawar, H., Fontsere, C., Trujillo, A. E., Gunson, J. L., Bergl, R. A., Bermejo, M., Linder, J. M., McFarland, K., Oates, J. F., Sunderland-Groves, J. L., Orkin, J., Higham, J. P., Viaud-Martinez, K. A., Lizano, E., & Marques-Bonet, T. (2023). [Past connectivity but recent inbreeding in Cross River gorillas determined using whole genomes from single hairs](https://doi.org/10.3390/genes14030743). *Genes*, 14(3), 743.

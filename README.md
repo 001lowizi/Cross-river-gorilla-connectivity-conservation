@@ -1,5 +1,7 @@
 # Forest Condition and Structural Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922600.svg)](https://doi.org/10.5281/zenodo.24922600)
+
 Conservation landscape assessment covering Afi Mountain Wildlife Sanctuary, Afi River Forest Reserve, Mbe Mountains, the Okwangwo Division of Cross River National Park within the Nigerian study envelope, and the intervening landscape. The current analysis uses the European Commission Joint Research Centre’s open Tropical Moist Forest (JRC TMF) Annual Change Collection v1.2025.
 
 ## Source brief
@@ -141,7 +143,11 @@ The [MIT License](LICENSE) applies only to the original Python code in `src/`, `
 
 Third-party materials retain their source terms. The geoBoundaries Nigeria outline remains [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [data inventory](docs/data_inventory.csv) and [boundary source register](docs/boundary_source_register.csv) for source terms and attribution. The Protected Planet polygons and derived envelope are kept local as described under [Public files vs locally required inputs](#public-files-vs-locally-required-inputs).
 
-Use [`CITATION.cff`](CITATION.cff) to cite the software. Cite the [manuscript](manuscript/manuscript.md) when referring to the study’s findings.
+Cite the archived software as follows:
+
+> Obam, L. (2026). *Forest Condition and Structural Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)* (v1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24922600](https://doi.org/10.5281/zenodo.24922600)
+
+[`CITATION.cff`](CITATION.cff) provides machine-readable software citation metadata. Cite the [manuscript](manuscript/manuscript.md) when referring to the study’s findings.
 
 ## Key documents
 Stage 1 (approved):
