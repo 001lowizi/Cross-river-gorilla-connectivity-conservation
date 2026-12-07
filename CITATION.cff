@@ -1,20 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this project, please cite it using this metadata (update when finalized)."
-title: "Forest-Cover Dynamics and Structural Habitat Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)"
+message: "If you use this software, please cite it using the metadata below."
+title: "Forest Condition and Structural Connectivity across the Nigerian Cross River Gorilla Landscape (2020–2024)"
 type: software
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
-version: "0.1.0-draft"
-date-released: "2026-11-20"
-license: "TODO"
-repository-code: "TODO"
-abstract: "Draft scaffold for a reproducible remote sensing and landscape-connectivity research project (feasibility phase)."
+  - family-names: "Obam"
+    given-names: "Louis"
+license: MIT
+repository-code: "https://github.com/001lowizi/Cross-river-gorilla-connectivity-conservation"
+abstract: "Python code for analysing forest condition, disturbance and structural connectivity in the Nigerian Cross River gorilla landscape using satellite data."
 keywords:
   - Cross River gorilla
-  - forest cover
-  - habitat connectivity
+  - forest condition
+  - structural connectivity
   - remote sensing
   - landscape ecology
   - Nigeria

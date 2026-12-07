@@ -125,6 +125,14 @@ The composite figure's locator inset (Nigeria outline + Afi River FR + Sentinel-
 - Record dataset provenance, versions, licences, and access methods in `docs/data_inventory.csv`, `docs/boundary_source_register.csv` and `docs/data_feasibility_report.md`.
 - Do not commit large satellite imagery, bulky derived rasters, or WDPCA geometry; preserve reproducible acquisition/processing records instead.
 
+## Licence and citation
+
+The [MIT License](LICENSE) applies only to the original Python code in `src/`, `notebooks/` and `tests/`. The manuscript, research documentation, figures, tables and datasets are outside this licence.
+
+Third-party materials retain their source terms. The geoBoundaries Nigeria outline remains [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [data inventory](docs/data_inventory.csv) and [boundary source register](docs/boundary_source_register.csv) for source terms and attribution. The Protected Planet polygons and derived envelope are kept local as described under [Public files vs locally required inputs](#public-files-vs-locally-required-inputs).
+
+Use [`CITATION.cff`](CITATION.cff) to cite the software. Cite the [manuscript](manuscript/manuscript.md) when referring to the study’s findings.
+
 ## Key documents
 Stage 1 (approved):
 - `docs/initial_research_feasibility_report.md` (required synthesis + Proceed/Modify/Reconsider)
