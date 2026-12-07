@@ -37,8 +37,7 @@ data/processed/**
 # published. Add the WDPCA files back only if redistribution is cleared.
 data/external/boundaries/wdpca_working_boundaries_*.geojson
 data/external/boundaries/working_set_four_localities_*.geojson
-data/external/boundaries/analytical_envelope_concave_*.geojson
-data/external/boundaries/analytical_envelope_convex_ALT_*.geojson
+data/external/boundaries/analytical_envelope_*.geojson
 data/external/boundaries/pilot_sample_points_*.geojson
 
 # Large geospatial/raster/vector artifacts (anywhere)

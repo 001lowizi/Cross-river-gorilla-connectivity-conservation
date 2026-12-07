@@ -7,7 +7,12 @@ authors:
     given-names: "Louis"
 license: MIT
 repository-code: "https://github.com/001lowizi/Cross-river-gorilla-connectivity-conservation"
-abstract: "Python code for analysing forest condition, disturbance and structural connectivity in the Nigerian Cross River gorilla landscape using satellite data."
+abstract: >-
+  Python code for analysing forest condition, disturbance and structural
+  connectivity in the Nigerian Cross River gorilla landscape using satellite
+  data. The MIT licence applies only to the original Python code. The
+  accompanying manuscript, research documentation, figures, tables and data
+  are outside that licence; see the README for scope and attribution.
 keywords:
   - Cross River gorilla
   - forest condition

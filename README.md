@@ -57,7 +57,7 @@ You can select this `.venv` interpreter in VS Code/Jupyter. The offline unit tes
 
 ## Reproduce the analyses
 
-All commands below run from the **repository root** — the folder that contains `notebooks/`, `src/`, `docs/` and `outputs/`. Each notebook resolves its own input paths from its own location, so no `$project` path variable is required. The commands assume the Python 3.10 `.venv` described in [Environment](#environment) exists in the repository root.
+All commands below run from the **repository root** — the folder that contains `notebooks/`, `src/`, `docs/` and `outputs/`. They use the Python 3.10 `.venv` described in [Environment](#environment). Reprocess in a separate checkout or a copy of the extracted archive: the default destinations can overwrite the shipped figures, tables and run manifests.
 
 ### Public files vs locally required inputs
 
@@ -67,11 +67,19 @@ All commands below run from the **repository root** — the folder that contains
 
 | Local input | Why it is not committed | How to obtain it |
 |---|---|---|
-| WDPCA working polygons and the derived analytical envelope in `data/external/boundaries/` | WDPCA no-redistribution licence; see [`docs/boundary_source_register.csv`](docs/boundary_source_register.csv) | `notebooks/01_build_working_boundaries.py` re-downloads the four polygons and rebuilds the envelope with the adopted [boundary method](docs/study_area_and_boundary_report.md) |
+| WDPCA working polygons and the derived analytical envelope in `data/external/boundaries/` | WDPCA no-redistribution licence; see [`docs/boundary_source_register.csv`](docs/boundary_source_register.csv) | Use the archived files for replay, or follow the boundary acquisition step below for a new run |
 | JRC TMF tiles in `data/raw/jrc_tmf/` | bulk raster data | `notebooks/07_download_tmf.py` (public JRC and Epoch downloads) |
 | Sentinel-2 window caches in `data/interim/` | bulk imagery | `notebooks/10_afi_bottleneck_sentinel2.py probe` (public Earth Search COGs) |
 
-Scan anything newly downloaded with Microsoft Defender before running the analyses. Freshly downloaded boundary files are not guaranteed to be byte-identical to the retained 25/28 November 2026 inputs behind the published numbers: compare extent, site areas and centre counts against the run manifests, and keep the archived inputs if byte-exact replay matters.
+Exact replay of the published results requires the 25/28 November 2026 geometries and other inputs identified by filename and SHA-256 in the [JRC run manifest](outputs/tmf_v1_2025/run_manifest.json) and [Sentinel-2 run manifest](outputs/afi_bottleneck_sentinel2/run_manifest.json). These local inputs do not all ship with the software.
+
+For a new boundary acquisition, run the builder using the documented [boundary method](docs/study_area_and_boundary_report.md):
+
+```powershell
+.\.venv\Scripts\python.exe -B notebooks\01_build_working_boundaries.py
+```
+
+Scan anything newly downloaded with Microsoft Defender before running the analyses. The builder writes new files dated by retrieval. Use the primary envelope and the original `wdpca_working_boundaries_*.geojson` it reports; pass their actual paths to step 1. Fresh geometries may differ from the archived inputs, so results from them are a new comparison.
 
 ### 1. JRC forest-condition analysis
 
@@ -82,7 +90,7 @@ Download the five annual JRC TMF v1.2025 tiles. The 2023 direct transfer previou
 .\.venv\Scripts\python.exe -B notebooks\07_download_tmf.py --mirror 2020 2023 2024
 ```
 
-Then run the landscape analysis. It needs the local boundary inputs from the table above; the defaults point at `data/external/boundaries/`, or pass `--envelope` and `--sites` explicitly:
+Then run the landscape analysis. This example uses the archived boundary filenames in `data/external/boundaries/`. For a new boundary acquisition, add `--envelope` and `--sites` with the actual envelope and original WDPCA polygon paths:
 
 ```powershell
 $mirror = 'data\raw\jrc_tmf\v1_2025\N10_E0'
@@ -101,7 +109,7 @@ Use the previously generated JRC endpoint GeoTIFFs and `run_manifest.json` from 
 .\.venv\Scripts\python.exe -B notebooks\09_forest_connectivity_bottlenecks.py
 ```
 
-The tables, map and run manifest are written to `outputs/tmf_bottlenecks/`. See the [width analysis report](docs/forest_connectivity_bottleneck_report.md) for interpretation.
+The script checks the boundary filenames and hashes recorded in step 1. If step 1 used a different output or boundary directory, pass `--tmf-outputs` or `--boundaries`, respectively. The tables, map and run manifest are written to `outputs/tmf_bottlenecks/`. See the [width analysis report](docs/forest_connectivity_bottleneck_report.md) for interpretation.
 
 ### 3. Reproduce the Afi River Sentinel-2 check
 
@@ -111,11 +119,13 @@ Run the local cloud/shadow screen first. It reads only the small QA windows:
 .\.venv\Scripts\python.exe -B notebooks\10_afi_bottleneck_sentinel2.py probe
 ```
 
-If a matched set passes the screen, run the spectral comparison. It uses the endpoint JRC GeoTIFFs from step 1 and writes the composite and overlay figures to `outputs/afi_bottleneck_sentinel2/`. If the input windows are already cached, add `--offline` to either command:
+If a matched set passes the screen, run the spectral comparison. The published comparison uses the candidate locations in `outputs/tmf_bottlenecks/bottleneck_locations.csv` and matching endpoint JRC GeoTIFFs from step 1 (`--tmf` selects their directory). The comparison fetches selected reflectance windows on the first run and writes the composite and overlay figures to `outputs/afi_bottleneck_sentinel2/`:
 
 ```powershell
-.\.venv\Scripts\python.exe -B notebooks\10_afi_bottleneck_sentinel2.py composite --offline
+.\.venv\Scripts\python.exe -B notebooks\10_afi_bottleneck_sentinel2.py composite
 ```
+
+Add `--offline` to `probe` or `composite` for a replay when the required catalogue and image windows are already cached.
 
 The composite figure's locator inset (Nigeria outline + Afi River FR + Sentinel-2 window) draws only when all three boundary files listed above are present locally; without them the figure is produced without the inset rather than with substitute boundaries. See the [Afi River report](docs/afi_bottleneck_sentinel2_report.md) for date selection, product identifiers and visual interpretation.
 
