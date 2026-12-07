@@ -286,7 +286,7 @@ Special appreciation is extended to **Dr. Jude Steven Ejepu** for his academic g
 
 ## Competing Interests
 
-The authors’ disclosures of competing interests are pending confirmation.
+The authors declare that they have no competing interests.
 
 ## AUTHORS’ CONTRIBUTIONS
 
