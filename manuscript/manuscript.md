@@ -279,7 +279,7 @@ The assessment provides a reproducible, open-data baseline for recent forest con
 
 The authors give all glory and thanks to God Almighty for His grace, strength and guidance throughout the course of this research. The authors sincerely appreciate **Mr. and Mrs. Obam** for their continuous support, encouragement and prayers.
 
-Special appreciation is extended to **Dr. Jude Steven Ejepu** for his academic guidance, valuable feedback and constructive recommendations towards strengthening the scientific quality of this research. The authors also appreciate **Manasseh Chinagorom Maduka**, **Iteogu Adanna May**, **Nwokocha Chiedozie Clinton** and **Ms. Edna Eseohe Oseghale** for their respective contributions to the review of the research findings, literature, maps, manuscript and documentation of the analytical workflow. The authors acknowledge the European Commission Joint Research Centre for the Tropical Moist Forest dataset and the Copernicus programme for the Sentinel-2 imagery. Finally, the authors sincerely appreciate everyone who contributed directly or indirectly to the successful completion of this research.
+Special appreciation is extended to **Dr. Jude Steven Ejepu** for his academic guidance, valuable feedback and constructive recommendations towards strengthening the scientific quality of this research. The authors also appreciate **Manasseh Chinagorom Maduka**, **Iteogu Adanna May**, **Nwokocha Chiedozie Clinton** and **Edna Eseohe Oseghale** for their respective contributions to the review of the research findings, literature, maps, manuscript and documentation of the analytical workflow. The authors acknowledge the European Commission Joint Research Centre for the Tropical Moist Forest dataset and the Copernicus programme for the Sentinel-2 imagery. Finally, the authors sincerely appreciate everyone who contributed directly or indirectly to the successful completion of this research.
 
 ## Competing Interests
 
@@ -295,7 +295,7 @@ The authors declare that they have no competing interests.
 
 **Nwokocha Chiedozie Clinton:** Assistance with reviewing the study boundaries, maps and figure captions, particularly the distinction between mapped structural forest connections and actual gorilla movement.
 
-**Ms. Edna Eseohe Oseghale:** Review of the reproducibility of the satellite-data workflow, including checks of the dataset versions, required inputs and processing steps documented in the Methods and repository.
+**Edna Eseohe Oseghale:** Review of the reproducibility of the satellite-data workflow, including checks of the dataset versions, required inputs and processing steps documented in the Methods and repository.
 
 **Dr. Jude Steven Ejepu (supervisor):** Scientific review of the research methodology, interpretation of geospatial results, critical revision of the manuscript, and recommendations for improving its scientific contribution.
 
