@@ -278,24 +278,29 @@ The targeted Sentinel-2 comparison showed nearby openings in both years. The ima
 
 The assessment provides a reproducible, open-data baseline for recent forest condition, disturbance and structural continuity across Afi Mountain, Afi River, the Mbe Mountains, Okwangwo and the intervening landscape. Continued monitoring with comparable inputs and field inspection of candidate and alternative links would help determine which mapped constraints persist and how they relate to forest continuity on the ground.
 
-## Acknowledgements
+## ACKNOWLEDGEMENTS
 
-We thank Dr. Jude Steven Ejepu for reviewing the manuscript in his role as supervisor. We acknowledge the European Commission Joint Research Centre for the Tropical Moist Forest dataset and the Copernicus programme for the Sentinel-2 imagery.
+The authors give all glory and thanks to God Almighty for His grace, strength and guidance throughout the course of this research. The authors sincerely appreciate **Mr. and Mrs. Obam** for their continuous support, encouragement and prayers.
+
+Special appreciation is extended to **Dr. Jude Steven Ejepu** for his academic guidance, valuable feedback and constructive recommendations towards strengthening the scientific quality of this research. The authors also appreciate **Manasseh Chinagorom Maduka**, **Iteogu Adanna May** and **Nwokocha Chiedozie Clinton** for their respective contributions to the review of the research findings, literature, maps and manuscript. The authors acknowledge the European Commission Joint Research Centre for the Tropical Moist Forest dataset and the Copernicus programme for the Sentinel-2 imagery. Finally, the authors sincerely appreciate everyone who contributed directly or indirectly to the successful completion of this research.
 
 ## Competing Interests
 
 The authors’ disclosures of competing interests are pending confirmation.
 
-## Authors’ Contributions
+## AUTHORS’ CONTRIBUTIONS
 
-Author roles for the final review and revision:\
-**Louis Obam:** Coordination of co-author revisions and review of the Abstract and Conclusion for consistency with the results.
+**Louis Obam:** Conceptualization of the study, development of the research methodology, acquisition and processing of satellite data, GIS and remote-sensing analyses, forest-condition and disturbance assessment, structural connectivity analysis, interpretation of results, preparation of figures, and original manuscript writing.
 
-**Manasseh Chinagorom Maduka:** Assistance with checking the reported forest condition, disturbance and connectivity results against the analysis outputs and with revising the Results.
+**Manasseh Chinagorom Maduka:** Assistance with checking the reported forest-condition, disturbance and connectivity results against the analysis outputs, and revision of the Results section.
 
-**Iteogu Adanna May:** Verification of citations and comparisons with earlier studies and revision of the Discussion and Conservation Implications.
+**Iteogu Adanna May:** Verification of citations, review of comparisons with previous studies, and revision of the Discussion and Conservation Implications sections.
 
-**Nwokocha Chiedozie Clinton:** Assistance with reviewing the reporting boundaries, maps and captions, with attention to the distinction between mapped forest connections and observed gorilla movement.
+**Nwokocha Chiedozie Clinton:** Assistance with reviewing the study boundaries, maps and figure captions, particularly the distinction between mapped structural forest connections and actual gorilla movement.
+
+**Dr. Jude Steven Ejepu (supervisor):** Scientific review of the research methodology, interpretation of geospatial results, critical revision of the manuscript, and recommendations for improving its scientific contribution.
+
+All authors reviewed and approved the final version of the manuscript.
 
 ## Consent and Ethical Approval
 
